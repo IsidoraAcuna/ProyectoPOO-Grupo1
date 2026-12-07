@@ -1,8 +1,8 @@
-module org.example.poyectopoogrupo1 {
+module org.example.centroeventoslosaromos {
     requires javafx.controls;
     requires javafx.fxml;
 
 
-    opens org.example.poyectopoogrupo1 to javafx.fxml;
-    exports org.example.poyectopoogrupo1;
+    opens org.example.centroeventoslosaromos to javafx.fxml;
+    exports org.example.centroeventoslosaromos;
 }

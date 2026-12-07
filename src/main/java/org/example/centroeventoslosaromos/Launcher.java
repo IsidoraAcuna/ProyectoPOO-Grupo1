@@ -1,4 +1,4 @@
-package org.example.poyectopoogrupo1;
+package org.example.centroeventoslosaromos;
 
 import javafx.application.Application;
 
