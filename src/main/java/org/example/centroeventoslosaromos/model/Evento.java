@@ -38,8 +38,8 @@ public abstract class Evento {
         if (horario.isEmpty()|| horario.equals(" ")){
             throw new IllegalArgumentException("El horario del evento no puede quedar vacio");
         }
-        if (!horario.equals("almuerzo")) {
-            if (!horario.equals(("cena"))){
+        if (!horario.equals("almuerzo")){
+            if (!horario.equals("cena")) {
                 throw new IllegalArgumentException("El horario del evento solo puede ser almuerzo o cena");
             }
         }

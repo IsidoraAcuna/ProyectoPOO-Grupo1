@@ -1,12 +1,35 @@
 package org.example.centroeventoslosaromos.model;
 
+import java.time.LocalDate;
+
 public class Matrimonio extends Evento{
-    public static final String TIPO="Matrimonio";
+    public static final String TIPO="matrimonio";
     private static final double costoPorInvitado = 32000;
     private static final double costoCeremoniaEnLugar =250000;
-
-
-    private boolean cereminiaEnLugar;
+    private static final double costoPorPisoTorta =35000;
+    private boolean ceremoniaEnLugar;
     private int pisosTorta;
 
+    public Matrimonio() {}
+    public Matrimonio(LocalDate fecha, int cantidad_invitados, String horario, boolean ceremoniaEnLugar, int pisosTorta) {
+        super(fecha, cantidad_invitados, horario);
+        this.ceremoniaEnLugar = ceremoniaEnLugar;
+        this.pisosTorta = pisosTorta;
+    }
+    public boolean isCeremoniaEnLugar() {
+        return ceremoniaEnLugar;
+    }
+    public void setCeremoniaEnLugar(boolean ceremoniaEnLugar) {
+        this.ceremoniaEnLugar = ceremoniaEnLugar;
+    }
+
+    public int getPisosTorta() {
+        return pisosTorta;
+    }
+    public void setPisosTorta(int pisosTorta) {
+        if (pisosTorta<1||pisosTorta>5){
+            throw new IllegalArgumentException("La cantidad de pisos de la torta solo puede estar entre 1 y 5 pisos.");
+        }
+        this.pisosTorta = pisosTorta;
+    }
 }
