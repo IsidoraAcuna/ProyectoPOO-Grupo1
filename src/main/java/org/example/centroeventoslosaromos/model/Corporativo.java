@@ -44,9 +44,13 @@ public class Corporativo extends Evento{
 
     @Override public String getTipo(){return TIPO;}
     @Override public double calcularCostoTotal() {
-        if (equipoAudiovisual.equals("completo")){
-            return costoPorInvitado*getCantidad_invitados()+costoUsoEquipoCompleto+costoPorCofeeBreak*getCantidad_invitados()*coffeBreaks;
+        if (getHorario().equals("cena")) {
+            if (equipoAudiovisual.equals("completo")){
+                return 1.15*(costoPorInvitado * getCantidad_invitados() + costoUsoEquipoCompleto + costoPorCofeeBreak * getCantidad_invitados() * coffeBreaks);
+            }return 1.15*(costoPorInvitado * getCantidad_invitados() + costoPorCofeeBreak * getCantidad_invitados() * coffeBreaks);
         }
-        return costoPorInvitado*getCantidad_invitados()+costoPorCofeeBreak*getCantidad_invitados()*coffeBreaks;
+        else if (equipoAudiovisual.equals("completo")){
+            return costoPorInvitado * getCantidad_invitados() + costoUsoEquipoCompleto + costoPorCofeeBreak * getCantidad_invitados() * coffeBreaks;
+        }return costoPorInvitado * getCantidad_invitados() + costoPorCofeeBreak * getCantidad_invitados() * coffeBreaks;
     }
 }

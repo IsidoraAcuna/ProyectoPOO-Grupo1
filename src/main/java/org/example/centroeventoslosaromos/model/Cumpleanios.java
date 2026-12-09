@@ -43,6 +43,8 @@ public class Cumpleanios extends Evento{
     }
     @Override public String getTipo(){return TIPO;}
     @Override public double calcularCostoTotal(){
-        return costoPorInvitado*getCantidad_invitados()+costoPorHoraMusica*horasMusica;
+        if (getHorario().equals("cena")) {
+            return 1.15*(costoPorInvitado*getCantidad_invitados()+costoPorHoraMusica*horasMusica);
+        }return costoPorInvitado*getCantidad_invitados()+costoPorHoraMusica*horasMusica;
     }
 }
