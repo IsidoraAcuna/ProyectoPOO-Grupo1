@@ -45,5 +45,6 @@ public abstract class Evento {
         }
         this.horario = horario;
     }
-
+    public abstract String getTipo();
+    public abstract double calcularCostoTotal();
 }

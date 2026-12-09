@@ -32,4 +32,10 @@ public class Matrimonio extends Evento{
         }
         this.pisosTorta = pisosTorta;
     }
+    @Override public String getTipo(){return TIPO;}
+    @Override public double calcularCostoTotal(){
+        if (ceremoniaEnLugar){
+            return costoPorInvitado*getCantidad_invitados()+costoCeremoniaEnLugar+costoPorPisoTorta*getPisosTorta();
+        } return costoPorInvitado*getCantidad_invitados()+costoPorPisoTorta*getPisosTorta();
+    }
 }

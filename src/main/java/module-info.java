@@ -8,4 +8,6 @@ module org.example.centroeventoslosaromos {
     exports org.example.centroeventoslosaromos;
     exports org.example.centroeventoslosaromos.model;
     opens org.example.centroeventoslosaromos.model to javafx.fxml;
+    exports org.example.centroeventoslosaromos.controller;
+    opens org.example.centroeventoslosaromos.controller to javafx.fxml;
 }

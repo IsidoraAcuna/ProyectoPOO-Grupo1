@@ -7,10 +7,10 @@ public class Cumpleanios extends Evento{
     private static final double costoPorInvitado=18000;
     private static final double costoPorHoraMusica=90000;
     private String tematica;
-    private int horasMusica;
+    private double horasMusica;
 
     public Cumpleanios() {}
-    public Cumpleanios(LocalDate fecha, int cantidad_invitados, String horario, String tematica, int horasMusica) {
+    public Cumpleanios(LocalDate fecha, int cantidad_invitados, String horario, String tematica, double horasMusica) {
         super(fecha, cantidad_invitados, horario);
         this.tematica = tematica;
         this.horasMusica = horasMusica;
@@ -29,12 +29,17 @@ public class Cumpleanios extends Evento{
         }
         this.tematica = tematica;
     }
-
-    public int getHorasMusica() {
+    public double getHorasMusica() {
         return horasMusica;
     }
-
-    public void setHorasMusica(int horasMusica) {
+    public void setHorasMusica(double horasMusica) {
+        if (horasMusica<0||horasMusica>4){
+            throw new IllegalArgumentException("Las horas de musica deben estra dentro del rangp de 0 a 4 horas.");
+        }
         this.horasMusica = horasMusica;
+    }
+    @Override public String getTipo(){return TIPO;}
+    @Override public double calcularCostoTotal(){
+        return costoPorInvitado*getCantidad_invitados()+costoPorHoraMusica*horasMusica;
     }
 }
