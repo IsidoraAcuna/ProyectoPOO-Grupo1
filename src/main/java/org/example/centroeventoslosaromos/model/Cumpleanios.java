@@ -1,13 +1,17 @@
 package org.example.centroeventoslosaromos.model;
 
 import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
 
-public class Cumpleanios extends Evento{
+public class Cumpleanios extends Evento {//agregrar el implement ConProovedor despues de arrglar la situacion de como hacer eso
     public static final String TIPO="cumpleaños";
     private static final double costoPorInvitado=18000;
     private static final double costoPorHoraMusica=90000;
     private String tematica;
     private double horasMusica;
+    private Map<String,Boolean> proovedoresEvento = new HashMap<>();
+
 
     public Cumpleanios() {}
     public Cumpleanios(LocalDate fecha, int cantidad_invitados, String horario, String tematica, double horasMusica) {
@@ -41,6 +45,14 @@ public class Cumpleanios extends Evento{
         }
         this.horasMusica = horasMusica;
     }
+
+    public Map<String, Boolean> getProovedoresEvento() {
+        return proovedoresEvento;
+    }
+    public void setProovedoresEvento(Map<String, Boolean> proovedoresEvento) {
+        this.proovedoresEvento = proovedoresEvento;
+    }
+
     @Override public String getTipo(){return TIPO;}
     @Override public double calcularCostoTotal(){
         if (getHorario().equals("cena")) {
