@@ -20,7 +20,10 @@ public class Cumpleanios extends Evento{
         return tematica;
     }
     public void setTematica(String tematica) {
-        if (!tematica.equals("clasica")){
+        if (tematica.isEmpty()|| tematica.equals(" ")){
+            throw new IllegalArgumentException("La tematica del evento no puede quedar vacio");
+        }
+        else if (!tematica.equals("clasica")){
             if (!tematica.equals("tematica")){
                 if (!tematica.equals("sorpresa")){
                     throw new IllegalArgumentException("La tematica de la fiesta solo puede ser clasica, tematica o sorpresa.");
