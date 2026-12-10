@@ -1,0 +1,22 @@
+Requisito extra que nos dieron en el sorteo es que, si un cliente tiene 3 o mas eventos asociados,
+el costo de estos se reduce en un 10%, esto se va actualizando a medida que cambia la cantidad de
+eventos asociados al cliente.
+
+Distribución, colores y estilo como queramos pero que contenga los elementos que pidió el profe y
+que cumpla con el requisito de interfaz que nos asignaron; que seria que el tema este acorde al
+contexto, diseño simple, colores y tonos acorde a un centro de eventos.
+
+La app debe tener al menos 2 vistas y controladores correspondientes:
+> Vista principal (visualización de datos)
+   - Table View con id, tipo, entidad asociada (cliente), estado, valor calculado; respaldada por
+     un Observable List (ni idea que es esto)
+   - Campo de búsqueda, filtre a tiempo real mientras se escribe, por id o dato de cliente
+   - Botones:
+	.Agregar .Editar .Eliminar (pedir confirmación) ; en los dos últimos hay que seleccionar un elemento.
+> Vista secundaria (formulación información evento)
+   - Ventana/ Stage diferente (registrar y editar)
+   - Al editar elemento pasa de vista principal a secundaria, se guarda y se actualiza la tabla.
+   - Al editar, aparecen los datos del elemento y el tipo de este no se puede cambiar.
+   - Apartados para ingresar los datos comunes y seleccionador del tipo de evento, dependiendo
+     de este se habilitan otras partes del formulario.
+   - Se validan datos antes de guardar y si hay error se muestra mensaje correspondiente
