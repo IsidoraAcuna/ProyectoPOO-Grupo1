@@ -55,7 +55,7 @@ public abstract class Evento {
         return id_evento;
     }
     public void setId_evento(String id_evento) {
-        this.id_evento ="EV-"+fecha.getYear() + String.valueOf(digito);
+        this.id_evento ="EV-"+String.valueOf(fecha.getYear()) +"-"+ String.valueOf(digito);
     }
 
     public abstract String getTipo();
