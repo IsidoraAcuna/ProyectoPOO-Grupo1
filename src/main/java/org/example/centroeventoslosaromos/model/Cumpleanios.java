@@ -1,17 +1,16 @@
 package org.example.centroeventoslosaromos.model;
 
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
-public class Cumpleanios extends Evento {//agregrar el implement ConProovedor despues de arrglar la situacion de como hacer eso
+
+public class Cumpleanios extends Evento implements ConProveedorExterno {
     public static final String TIPO="cumpleaños";
     private static final double costoPorInvitado=18000;
     private static final double costoPorHoraMusica=90000;
     private String tematica;
     private double horasMusica;
-    private Map<String,Boolean> proovedoresEvento = new HashMap<>();
-
+    private Map<String,Boolean> proveedores=new HashMap<>();
 
     public Cumpleanios() {}
     public Cumpleanios(LocalDate fecha, int cantidad_invitados, String horario, String tematica, double horasMusica) {
@@ -46,17 +45,36 @@ public class Cumpleanios extends Evento {//agregrar el implement ConProovedor de
         this.horasMusica = horasMusica;
     }
 
-    public Map<String, Boolean> getProovedoresEvento() {
-        return proovedoresEvento;
+    public Map<String, Boolean> getProvedores() {
+        return proveedores;
     }
-    public void setProovedoresEvento(Map<String, Boolean> proovedoresEvento) {
-        this.proovedoresEvento = proovedoresEvento;
+    public void setProvedores(Map<String, Boolean> provedores) {
+        provedores.put("pateleria",null);
+        provedores.put("banda",null);
+        provedores.put("ministro de fe",null);
+        this.proveedores = provedores;
     }
 
-    @Override public String getTipo(){return TIPO;}
+    @Override public String getTipo(){
+        return TIPO;}
+
     @Override public double calcularCostoTotal(){
         if (getHorario().equals("cena")) {
             return 1.15*(costoPorInvitado*getCantidad_invitados()+costoPorHoraMusica*horasMusica);
         }return costoPorInvitado*getCantidad_invitados()+costoPorHoraMusica*horasMusica;
+    }
+    private String contenido;
+    @Override
+    public String proveedoresRequerios() {
+        for (Map.Entry<String, Boolean> entry : proveedores.entrySet()) {
+            String clave = entry.getKey();
+            Boolean valor = entry.getValue();
+            if (valor){
+                contenido+=", "+clave;
+            }
+        }
+        if (contenido.isEmpty()){
+            return "El evento no tiene proveedores externos que haya que coordinar";
+        }return contenido;
     }
 }
