@@ -13,8 +13,8 @@ public class Cumpleanios extends Evento implements ConProveedorExterno {
     private Map<String,Boolean> proveedores=new HashMap<>();
 
     public Cumpleanios() {}
-    public Cumpleanios(LocalDate fecha, int cantidad_invitados, String horario, String tematica, double horasMusica) {
-        super(fecha, cantidad_invitados, horario);
+    public Cumpleanios(LocalDate fecha, int cantidad_invitados, String horario,String estado, String tematica, double horasMusica) {
+        super(fecha, cantidad_invitados, horario,estado);
         this.tematica = tematica;
         this.horasMusica = horasMusica;
     }

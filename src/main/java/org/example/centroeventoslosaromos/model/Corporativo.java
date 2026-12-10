@@ -11,8 +11,8 @@ public class Corporativo extends Evento{
     private int coffeBreaks;
 
     public Corporativo() {}
-    public Corporativo(LocalDate fecha, int cantidad_invitados, String horario, String equipoAudiovisual, int coffeBreaks) {
-        super(fecha, cantidad_invitados, horario);
+    public Corporativo(LocalDate fecha, int cantidad_invitados, String horario,String estado, String equipoAudiovisual, int coffeBreaks) {
+        super(fecha, cantidad_invitados, horario,estado);
         this.equipoAudiovisual = equipoAudiovisual;
         this.coffeBreaks = coffeBreaks;
     }

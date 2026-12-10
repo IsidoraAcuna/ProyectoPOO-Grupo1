@@ -10,13 +10,15 @@ public abstract class Evento {
     private LocalDate fecha;
     private int cantidad_invitados;
     private String horario;
+    private String estado;
 
     public Evento() {}
 
-    public Evento(LocalDate fecha, int cantidad_invitados, String horario) {
+    public Evento(LocalDate fecha, int cantidad_invitados, String horario, String estado) {
         this.fecha = fecha;
         this.cantidad_invitados = cantidad_invitados;
         this.horario = horario;
+        this.estado = estado;
     }
 
     public LocalDate getFecha() {
@@ -49,6 +51,25 @@ public abstract class Evento {
             }
         }
         this.horario = horario;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+    public void setEstado(String estado) {
+        if (estado.isEmpty()|| estado.equals(" ")){
+            throw new IllegalArgumentException("El estado del evento no puede quedar vacio");
+        }
+        else if (!estado.equals("cotizado")){
+            if (!estado.equals("reservado")) {
+                if(!estado.equals("realizado")){
+                    if (!estado.equals("pagado")) {
+                        throw new IllegalArgumentException("El estado del evento solo puede ser cotizado, reservado, realizado o pagado.");
+                    }
+                }
+            }
+        }
+        this.estado = estado;
     }
 
     public String getId_evento() {

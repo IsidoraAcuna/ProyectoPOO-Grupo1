@@ -14,8 +14,8 @@ public class Matrimonio extends Evento implements ConProveedorExterno{
     private Map<String,Boolean> proveedores=new HashMap<>();
 
     public Matrimonio() {}
-    public Matrimonio(LocalDate fecha, int cantidad_invitados, String horario, boolean ceremoniaEnLugar, int pisosTorta) {
-        super(fecha, cantidad_invitados, horario);
+    public Matrimonio(LocalDate fecha, int cantidad_invitados, String horario,String estado, boolean ceremoniaEnLugar, int pisosTorta) {
+        super(fecha, cantidad_invitados, horario,estado);
         this.ceremoniaEnLugar = ceremoniaEnLugar;
         this.pisosTorta = pisosTorta;
     }
