@@ -1,7 +1,12 @@
 package org.example.centroeventoslosaromos.model;
+import java.security.SecureRandom;
 import java.time.LocalDate;
 
 public abstract class Evento {
+    SecureRandom secureRandom = new SecureRandom();
+    private String id_evento= "EV-";
+    private int digito= secureRandom.nextInt(1000);
+
     private LocalDate fecha;
     private int cantidad_invitados;
     private String horario;
@@ -45,6 +50,14 @@ public abstract class Evento {
         }
         this.horario = horario;
     }
+
+    public String getId_evento() {
+        return id_evento;
+    }
+    public void setId_evento(String id_evento) {
+        this.id_evento ="EV-"+fecha.getYear() + String.valueOf(digito);
+    }
+
     public abstract String getTipo();
     public abstract double calcularCostoTotal();
 }
