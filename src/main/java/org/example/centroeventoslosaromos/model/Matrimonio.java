@@ -11,13 +11,18 @@ public class Matrimonio extends Evento implements ConProveedorExterno{
     private static final double costoPorPisoTorta =35000;
     private boolean ceremoniaEnLugar;
     private int pisosTorta;
-    private Map<String,Boolean> proveedores=new HashMap<>();
+    private boolean pasteleria;
+    private boolean banda;
+    private boolean ministro;
 
     public Matrimonio() {}
-    public Matrimonio(LocalDate fecha, int cantidad_invitados, String horario,String estado, boolean ceremoniaEnLugar, int pisosTorta) {
+    public Matrimonio(LocalDate fecha, int cantidad_invitados, String horario, String estado, boolean ceremoniaEnLugar, int pisosTorta, boolean pasteleria, boolean banda, boolean ministro) {
         super(fecha, cantidad_invitados, horario,estado);
         this.ceremoniaEnLugar = ceremoniaEnLugar;
         this.pisosTorta = pisosTorta;
+        this.pasteleria = pasteleria;
+        this.banda = banda;
+        this.ministro = ministro;
     }
     public boolean isCeremoniaEnLugar() {
         return ceremoniaEnLugar;
@@ -36,14 +41,28 @@ public class Matrimonio extends Evento implements ConProveedorExterno{
         this.pisosTorta = pisosTorta;
     }
 
-    public Map<String, Boolean> getProvedores() {
-        return proveedores;
+    public boolean isPasteleria() {
+        return pasteleria;
     }
-    public void setProvedores(Map<String, Boolean> provedores) {
-        provedores.put("pateleria",null);
-        provedores.put("banda",null);
-        provedores.put("ministro de fe",null);
-        this.proveedores = provedores;
+
+    public void setPasteleria(boolean pasteleria) {
+        this.pasteleria = pasteleria;
+    }
+
+    public boolean isBanda() {
+        return banda;
+    }
+
+    public void setBanda(boolean banda) {
+        this.banda = banda;
+    }
+
+    public boolean isMinistro() {
+        return ministro;
+    }
+
+    public void setMinistro(boolean ministro) {
+        this.ministro = ministro;
     }
 
     @Override public String getTipo(){return TIPO;}
@@ -58,18 +77,23 @@ public class Matrimonio extends Evento implements ConProveedorExterno{
             return costoPorInvitado * getCantidad_invitados() + costoCeremoniaEnLugar + costoPorPisoTorta * getPisosTorta();
         }return costoPorInvitado * getCantidad_invitados() + costoPorPisoTorta * getPisosTorta();
     }
-    private String contenido;
-    @Override
-    public String proveedoresRequerios() {
-        for (Map.Entry<String, Boolean> entry : proveedores.entrySet()) {
-            String clave = entry.getKey();
-            Boolean valor = entry.getValue();
-            if (valor){
-                contenido+=", "+clave;
-            }
+    int count=0;
+    @Override public void proveedoresRequeridos() {
+        System.out.println("Los proveedores que hay que coordinar para el evento son");
+        if (pasteleria) {
+            System.out.println("    - Pateleria");
+            count += 1;
         }
-        if (contenido.isEmpty()){
-            return "El evento no tiene proveedores externos que haya que coordinar";
-        }return contenido;
+        if (banda) {
+            System.out.println("    - Banda");
+            count += 1;
+        }
+        if (ministro) {
+            System.out.println("    - Ministro de fe");
+            count += 1;
+        }
+        if (count == 0) {
+            System.out.println("No hay poveedores externos en el evento.");
+        }
     }
 }

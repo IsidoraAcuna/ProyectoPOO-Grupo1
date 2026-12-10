@@ -10,13 +10,18 @@ public class Cumpleanios extends Evento implements ConProveedorExterno {
     private static final double costoPorHoraMusica=90000;
     private String tematica;
     private double horasMusica;
-    private Map<String,Boolean> proveedores=new HashMap<>();
+    private boolean pasteleria;
+    private boolean banda;
+    private boolean ministro;
 
     public Cumpleanios() {}
-    public Cumpleanios(LocalDate fecha, int cantidad_invitados, String horario,String estado, String tematica, double horasMusica) {
+    public Cumpleanios(LocalDate fecha, int cantidad_invitados, String horario, String estado, String tematica, double horasMusica, boolean pasteleria, boolean banda, boolean ministro) {
         super(fecha, cantidad_invitados, horario,estado);
         this.tematica = tematica;
         this.horasMusica = horasMusica;
+        this.pasteleria = pasteleria;
+        this.banda = banda;
+        this.ministro = ministro;
     }
 
     public String getTematica() {
@@ -39,20 +44,31 @@ public class Cumpleanios extends Evento implements ConProveedorExterno {
         return horasMusica;
     }
     public void setHorasMusica(double horasMusica) {
-        if (horasMusica<0||horasMusica>4){
+        if (horasMusica < 0 || horasMusica > 4) {
             throw new IllegalArgumentException("Las horas de musica deben estra dentro del rangp de 0 a 4 horas.");
         }
         this.horasMusica = horasMusica;
     }
 
-    public Map<String, Boolean> getProvedores() {
-        return proveedores;
+    public boolean isPasteleria() {
+        return pasteleria;
     }
-    public void setProvedores(Map<String, Boolean> provedores) {
-        provedores.put("pateleria",null);
-        provedores.put("banda",null);
-        provedores.put("ministro de fe",null);
-        this.proveedores = provedores;
+    public void setPasteleria(boolean pasteleria) {
+        this.pasteleria = pasteleria;
+    }
+
+    public boolean isBanda() {
+        return banda;
+    }
+    public void setBanda(boolean banda) {
+        this.banda = banda;
+    }
+
+    public boolean isMinistro() {
+        return ministro;
+    }
+    public void setMinistro(boolean ministro) {
+        this.ministro = ministro;
     }
 
     @Override public String getTipo(){
@@ -63,18 +79,23 @@ public class Cumpleanios extends Evento implements ConProveedorExterno {
             return 1.15*(costoPorInvitado*getCantidad_invitados()+costoPorHoraMusica*horasMusica);
         }return costoPorInvitado*getCantidad_invitados()+costoPorHoraMusica*horasMusica;
     }
-    private String contenido;
-    @Override
-    public String proveedoresRequerios() {
-        for (Map.Entry<String, Boolean> entry : proveedores.entrySet()) {
-            String clave = entry.getKey();
-            Boolean valor = entry.getValue();
-            if (valor){
-                contenido+=", "+clave;
-            }
+    int count=0;
+    @Override public void proveedoresRequeridos() {
+        System.out.println("Los proveedores que hay que coordinar para el evento son");
+        if (pasteleria) {
+            System.out.println("    - Pateleria");
+            count += 1;
         }
-        if (contenido.isEmpty()){
-            return "El evento no tiene proveedores externos que haya que coordinar";
-        }return contenido;
+        if (banda) {
+            System.out.println("    - Banda");
+            count += 1;
+        }
+        if (ministro) {
+            System.out.println("    - Ministro de fe");
+            count += 1;
+        }
+        if (count == 0) {
+            System.out.println("No hay poveedores externos en el evento.");
+        }
     }
 }
