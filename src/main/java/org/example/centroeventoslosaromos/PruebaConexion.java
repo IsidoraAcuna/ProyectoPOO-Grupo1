@@ -1,0 +1,13 @@
+package org.example.centroeventoslosaromos;
+import org.example.centroeventoslosaromos.database.ConexionBD;
+import java.sql.Connection;
+import java.sql.SQLException;
+public class PruebaConexion {
+    public static void main(String[] args) {
+        try (Connection con = ConexionBD.getConnection()) {
+            System.out.println("Conexión OK: " + con.getMetaData().getDatabaseProductName());
+        } catch (SQLException e) {
+            System.out.println("No conecta: " + e.getMessage());
+        }
+    }
+}

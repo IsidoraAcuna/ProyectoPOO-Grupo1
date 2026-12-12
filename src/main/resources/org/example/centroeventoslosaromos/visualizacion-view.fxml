@@ -10,14 +10,14 @@
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.VistaVisualizacionController">
-      <TableView layoutX="250.0" layoutY="14.0" prefHeight="436.0" prefWidth="536.0" AnchorPane.bottomAnchor="49.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+      <TableView fx:id="tblEventos" layoutX="250.0" layoutY="14.0" prefHeight="436.0" prefWidth="536.0" AnchorPane.bottomAnchor="49.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
         <columns>
-          <TableColumn prefWidth="110.0" text="ID Evento o Codigo" />
-          <TableColumn prefWidth="110.0" text="Tipo de evento" />
-            <TableColumn prefWidth="180.0" text="Rut Cliente" />
-            <TableColumn prefWidth="100.0" text="Fecha" />
-            <TableColumn prefWidth="100.0" text="Estado" />
-         <TableColumn prefWidth="160.0" text="Valor calculado" />
+          <TableColumn fx:id="colId" prefWidth="110.0" text="ID Evento o Codigo" />
+          <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo de evento" />
+            <TableColumn fx:id="colCliente" prefWidth="180.0" text="Rut Cliente" />
+            <TableColumn fx:id="colFecha" prefWidth="100.0" text="Fecha" />
+            <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado" />
+         <TableColumn fx:id="colCosto" prefWidth="160.0" text="Valor calculado" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -26,7 +26,7 @@
       <Button fx:id="btnAgregar" layoutX="19.0" layoutY="194.0" mnemonicParsing="false" onAction="#agregarEvento" text="Agrega nuevo evento" AnchorPane.leftAnchor="19.0" />
       <Button fx:id="btnEditar" layoutX="19.0" layoutY="234.0" mnemonicParsing="false" onAction="#editarEvento" text="Editar un evento" AnchorPane.leftAnchor="19.0" />
       <Button fx:id="btnEliminar" layoutX="19.0" layoutY="275.0" mnemonicParsing="false" onAction="#pedirConfirmacionDeEliminacion" text="Eliminar un evento" AnchorPane.leftAnchor="19.0" />
-      <TextField fx:id="txtBuscador" layoutX="19.0" layoutY="103.0" prefHeight="25.0" prefWidth="208.0" promptText="Palabla clave ..." text="Buscar por ID o cliente..." AnchorPane.leftAnchor="19.0" />
+      <TextField fx:id="txtBuscador" layoutX="19.0" layoutY="96.0" prefHeight="25.0" prefWidth="208.0" promptText="Palabla clave ..." text="Buscar por ID o cliente..." AnchorPane.leftAnchor="19.0" />
       <Label layoutX="7.0" layoutY="15.0" prefHeight="33.0" prefWidth="242.0" text="Centro de Eventos los Aromos" AnchorPane.leftAnchor="7.0" AnchorPane.topAnchor="15.0">
          <font>
             <Font size="17.0" />

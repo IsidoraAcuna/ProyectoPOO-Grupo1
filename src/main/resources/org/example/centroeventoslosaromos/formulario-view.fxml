@@ -1,24 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.Cursor?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.TitledPane?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="900.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.FormularioEventoController">
+<AnchorPane prefHeight="900.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.FormularioEventoController">
    <children>
       <ScrollPane hbarPolicy="ALWAYS" prefHeight="916.0" prefWidth="647.0" vbarPolicy="ALWAYS">
         <content>
@@ -34,7 +22,7 @@
                               <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
                            </padding>
                            <children>
-                              <Label prefHeight="10.0" prefWidth="244.0" text="Formulario registro de eventos">
+                              <Label fx:id="lblTituloFormulario" prefHeight="27.0" prefWidth="267.0" text="Formulario registro de eventos">
                                  <font>
                                     <Font size="18.0" />
                                  </font>
@@ -59,15 +47,15 @@
                                       </rowConstraints>
                                        <children>
                                           <Label text="Cliente registrado:" />
-                                          <ComboBox prefHeight="25.0" prefWidth="128.0" promptText="Seleccionar o nuevo..." GridPane.columnIndex="1" />
+                                          <ComboBox fx:id="cmbClienteExistente" prefHeight="25.0" prefWidth="128.0" promptText="Seleccionar o nuevo..." GridPane.columnIndex="1" />
                                           <Label text="RUT:" GridPane.rowIndex="1" />
-                                          <TextField text="Ej: 12.345.678-9" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="txtRut" text="Ej: 12.345.678-9" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                        </children>
                                     </GridPane>
                                     <Label layoutX="280.0" layoutY="21.0" prefHeight="17.0" prefWidth="143.0" text="Nombre / Razón Social:" />
-                                    <TextField layoutX="421.0" layoutY="17.0" prefHeight="25.0" prefWidth="176.0" text="Nombre completo o empresa" />
+                                    <TextField fx:id="txtNombreCliente" layoutX="421.0" layoutY="17.0" prefHeight="25.0" prefWidth="176.0" text="Nombre completo o empresa" />
                                     <Label layoutX="278.0" layoutY="57.0" text="Teléfono:" />
-                                    <TextField layoutX="421.0" layoutY="53.0" text="9 dígitos" />
+                                    <TextField fx:id="txtTelefono" layoutX="421.0" layoutY="53.0" text="9 dígitos" />
                                  </children>
                               </AnchorPane>
                           </content>
@@ -94,17 +82,17 @@
                                     <Label text="Cantidad Invitados:" GridPane.rowIndex="3" />
                                     <Label text="Horario:" GridPane.rowIndex="4" />
                                     <Label text="Estado:" GridPane.rowIndex="5" />
-                                    <TextField editable="false" prefHeight="25.0" prefWidth="240.0" GridPane.columnIndex="1" />
-                                    <TextField prefHeight="25.0" prefWidth="247.0" text="Seleccione tipo..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                    <TextField text="Entre 10 y 30" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                    <DatePicker prefHeight="25.0" prefWidth="170.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                    <TextField prefHeight="4.0" prefWidth="288.0" text="almuerzo / cena" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                                    <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <TextField fx:id="txtIdEvento" editable="false" prefHeight="25.0" prefWidth="240.0" GridPane.columnIndex="1" />
+                                    <TextField fx:id="cmbTipoEvento" prefHeight="25.0" prefWidth="247.0" text="Seleccione tipo..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtInvitados" text="Entre 10 y 30" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <DatePicker fx:id="dpFecha" prefHeight="25.0" prefWidth="170.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <ComboBox fx:id="cmbHorario" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <ComboBox fx:id="cmbEstado" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                                  </children>
                               </GridPane>
                            </content>
                         </TitledPane>
-                        <TitledPane animated="false" collapsible="false" prefHeight="149.0" prefWidth="623.0" text="3A. Datos Evento Corporativo">
+                        <TitledPane fx:id="paneCorporativo" animated="false" collapsible="false" prefHeight="149.0" prefWidth="623.0" text="3A. Datos Evento Corporativo">
                           <content>
                             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="64.0" prefWidth="606.0">
                                  <children>
@@ -120,16 +108,16 @@
                                       </rowConstraints>
                                        <children>
                                           <Label prefHeight="17.0" prefWidth="147.0" text="Equipo Audiovisual" />
-                                          <ComboBox prefWidth="150.0" promptText="basico / completo" GridPane.columnIndex="1" />
+                                          <ComboBox fx:id="cmbEquipoAudiovisual" prefWidth="150.0" promptText="basico / completo" GridPane.columnIndex="1" />
                                           <Label text="Coffee Breaks:" GridPane.rowIndex="1" />
-                                          <TextField text="Entre 1 y 4" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="txtCoffeeBreaks" text="Entre 1 y 4" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                        </children>
                                     </GridPane>
                                  </children>
                               </AnchorPane>
                           </content>
                         </TitledPane>
-                        <TitledPane animated="false" collapsible="false" prefHeight="103.0" prefWidth="623.0" text="3B. Datos Evento Cumpleaños">
+                        <TitledPane fx:id="paneCumpleanios" animated="false" collapsible="false" prefHeight="103.0" prefWidth="623.0" text="3B. Datos Evento Cumpleaños">
                            <content>
                               <GridPane hgap="12.0" vgap="10.0">
                                 <columnConstraints>
@@ -143,14 +131,14 @@
                                 </rowConstraints>
                                  <children>
                                     <Label text="Temática:" />
-                                    <ComboBox prefWidth="150.0" promptText="clasica / tematica / sorpresa" GridPane.columnIndex="1" />
+                                    <ComboBox fx:id="cmbTematica" prefWidth="150.0" promptText="clasica / tematica / sorpresa" GridPane.columnIndex="1" />
                                     <Label text="Horas de Música:" GridPane.rowIndex="1" />
-                                    <TextField text="Entre 1 y 4" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtHorasMusica" text="Entre 1 y 4" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                  </children>
                               </GridPane>
                            </content>
                         </TitledPane>
-                        <TitledPane animated="false" collapsible="false" prefHeight="104.0" prefWidth="623.0" text="3C. Datos Evento Matrimonio">
+                        <TitledPane fx:id="paneMatrimonio" animated="false" collapsible="false" prefHeight="104.0" prefWidth="623.0" text="3C. Datos Evento Matrimonio">
                            <content>
                               <GridPane hgap="12.0" vgap="10.0">
                                 <columnConstraints>
@@ -164,14 +152,14 @@
                                 </rowConstraints>
                                  <children>
                                     <Label text="Ceremonia en el lugar:" />
-                                    <CheckBox mnemonicParsing="false" text="Sí, incluir ceremonia" GridPane.columnIndex="1" />
+                                    <CheckBox fx:id="chkCeremonia" mnemonicParsing="false" text="Sí, incluir ceremonia" GridPane.columnIndex="1" />
                                     <Label text="Pisos de Torta:" GridPane.rowIndex="1" />
-                                    <TextField text="Entre 1 y 5" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtPisosTorta" text="Entre 1 y 5" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                  </children>
                               </GridPane>
                            </content>
                         </TitledPane>
-                        <TitledPane animated="false" collapsible="false" prefHeight="137.0" prefWidth="623.0" text="4. Proveedores Externos Evento">
+                        <TitledPane fx:id="paneProveedores" animated="false" collapsible="false" prefHeight="137.0" prefWidth="623.0" text="4. Proveedores Externos Evento">
                           <content>
                             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="61.0" prefWidth="621.0">
                                  <children>
@@ -180,9 +168,9 @@
                                           <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                        </padding>
                                        <children>
-                                          <CheckBox mnemonicParsing="false" text="Ministro de fe" />
-                                          <CheckBox mnemonicParsing="false" text="Banda" />
-                                          <CheckBox mnemonicParsing="false" text="Pastelería" />
+                                          <CheckBox fx:id="chkMinistro" mnemonicParsing="false" text="Ministro de fe" />
+                                          <CheckBox fx:id="chkBanda" mnemonicParsing="false" text="Banda" />
+                                          <CheckBox fx:id="chkPasteleria" mnemonicParsing="false" text="Pastelería" />
                                        </children>
                                     </HBox>
                                  </children>
@@ -191,9 +179,9 @@
                         </TitledPane>
                         <HBox prefHeight="39.0" prefWidth="605.0">
                            <children>
-                              <Button contentDisplay="CENTER" mnemonicParsing="false" prefHeight="25.0" prefWidth="89.0" text="Guardar" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="btnGuardar" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="25.0" prefWidth="89.0" text="Guardar" HBox.hgrow="ALWAYS" />
                               <HBox prefHeight="67.0" prefWidth="159.0" />
-                              <Button mnemonicParsing="false" text="Cancelar" />
+                              <Button fx:id="btnCancelar" mnemonicParsing="false" text="Cancelar" />
                            </children>
                         </HBox>
                      </children>
