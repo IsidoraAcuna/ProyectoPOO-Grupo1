@@ -1,34 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.TitledPane?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="700.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.FormularioEventoController">
+<AnchorPane prefHeight="900.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.FormularioEventoController">
    <children>
-      <VBox layoutY="-13.0" prefHeight="725.0" prefWidth="640.0" spacing="20.0" AnchorPane.bottomAnchor="-11.666666666666629" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="-13.0">
+      <VBox layoutY="-14.666666666666666" prefHeight="965.0" prefWidth="640.0" spacing="20.0" AnchorPane.bottomAnchor="-50.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="-15.0">
          <padding>
             <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
          </padding>
          <children>
-            <VBox alignment="TOP_CENTER" prefHeight="28.0" prefWidth="606.0">
+            <VBox alignment="TOP_CENTER" prefHeight="35.0" prefWidth="608.0">
                <padding>
                   <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
                </padding>
                <children>
-                  <Label text="Formulario registro de eventos">
+                  <Label prefHeight="10.0" prefWidth="244.0" text="Formulario registro de eventos">
                      <font>
                         <Font size="18.0" />
                      </font></Label>
@@ -36,7 +25,7 @@
             </VBox>
             <TitledPane animated="false" collapsible="false" prefHeight="115.0" prefWidth="608.0" text="1. Datos del Cliente">
               <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="77.0" prefWidth="606.0">
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="113.0" prefWidth="606.0">
                      <children>
                         <GridPane hgap="12.0" layoutX="7.0" layoutY="14.0" vgap="10.0">
                           <columnConstraints>
@@ -97,9 +86,9 @@
                   </GridPane>
                </content>
             </TitledPane>
-            <TitledPane animated="false" collapsible="false" prefHeight="60.0" prefWidth="608.0" text="3A. Datos Evento Corporativo">
+            <TitledPane animated="false" collapsible="false" prefHeight="108.0" prefWidth="608.0" text="3A. Datos Evento Corporativo">
               <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="134.0" prefWidth="606.0">
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="64.0" prefWidth="606.0">
                      <children>
                         <GridPane hgap="12.0" layoutX="14.0" layoutY="14.0" prefHeight="90.0" prefWidth="332.0" vgap="10.0">
                           <columnConstraints>
@@ -122,7 +111,7 @@
                   </AnchorPane>
               </content>
             </TitledPane>
-            <TitledPane animated="false" collapsible="false" prefHeight="77.0" prefWidth="608.0" text="3B. Datos Evento Cumpleaños">
+            <TitledPane animated="false" collapsible="false" prefHeight="116.0" prefWidth="608.0" text="3B. Datos Evento Cumpleaños">
                <content>
                   <GridPane hgap="12.0" vgap="10.0">
                     <columnConstraints>
@@ -143,7 +132,7 @@
                   </GridPane>
                </content>
             </TitledPane>
-            <TitledPane animated="false" collapsible="false" prefHeight="209.0" prefWidth="608.0" text="3C. Datos Evento Matrimonio">
+            <TitledPane animated="false" collapsible="false" prefHeight="103.0" prefWidth="608.0" text="3C. Datos Evento Matrimonio">
                <content>
                   <GridPane hgap="12.0" vgap="10.0">
                     <columnConstraints>
@@ -164,7 +153,7 @@
                   </GridPane>
                </content>
             </TitledPane>
-            <TitledPane animated="false" collapsible="false" prefHeight="118.0" prefWidth="608.0" text="4. Proveedores Externos Evento">
+            <TitledPane animated="false" collapsible="false" prefHeight="70.0" prefWidth="608.0" text="4. Proveedores Externos Evento">
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="49.0" prefWidth="606.0">
                      <children>
@@ -182,9 +171,13 @@
                   </AnchorPane>
               </content>
             </TitledPane>
-            <HBox alignment="CENTER_RIGHT" prefHeight="0.0" prefWidth="608.0" spacing="12.0" />
-            <Button mnemonicParsing="false" prefHeight="13.0" prefWidth="59.0" text="Guardar" />
-            <Button mnemonicParsing="false" text="Cancelar" />
+            <HBox prefHeight="70.0" prefWidth="338.0">
+               <children>
+                  <Button contentDisplay="CENTER" mnemonicParsing="false" prefHeight="25.0" prefWidth="89.0" text="Guardar" HBox.hgrow="ALWAYS" />
+                  <HBox prefHeight="67.0" prefWidth="159.0" />
+                  <Button mnemonicParsing="false" text="Cancelar" />
+               </children>
+            </HBox>
          </children>
       </VBox>
    </children>
