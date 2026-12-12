@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.VistaVisualizacionController">
+<AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.VistaVisualizacionController">
       <TableView layoutX="250.0" layoutY="14.0" prefHeight="436.0" prefWidth="536.0" AnchorPane.bottomAnchor="49.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
         <columns>
           <TableColumn prefWidth="110.0" text="ID Evento o Codigo" />
@@ -34,7 +34,7 @@
       </Label>
       <Label layoutX="20.0" layoutY="79.0" text="Buscador: " AnchorPane.leftAnchor="20.0" />
       <Label layoutX="20.0" layoutY="166.0" text="Acciones: " AnchorPane.leftAnchor="20.0" />
-      <Label fx:id="lblMensaje" layoutX="19.0" layoutY="459.0" prefHeight="25.0" prefWidth="741.0" text="Mensaje..." />
+      <Label fx:id="lblMensaje" layoutX="19.0" layoutY="459.0" prefHeight="25.0" prefWidth="741.0" />
       <Pane layoutX="23.0" layoutY="322.0" prefHeight="120.0" prefWidth="200.0" AnchorPane.topAnchor="322.0">
          <children>
             <Label fx:id="paneConfirmacion" ellipsisString="" prefHeight="39.0" prefWidth="200.0" text="¿Esta seguro que quiere eliminar este evento?" wrapText="true" />
