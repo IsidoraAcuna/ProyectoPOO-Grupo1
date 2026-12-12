@@ -1,15 +1,11 @@
 package org.example.centroeventoslosaromos.dao;
-import com.mysql.cj.protocol.a.SqlDateValueEncoder;
+
 import org.example.centroeventoslosaromos.database.ConexionBD;
 import org.example.centroeventoslosaromos.model.Evento;
 import org.example.centroeventoslosaromos.model.Matrimonio;
 import org.example.centroeventoslosaromos.model.Cumpleanios;
 import org.example.centroeventoslosaromos.model.Corporativo;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,18 +39,43 @@ public class EventoImpl implements EventoDAO{
                 eventos.add(crearDesdeFila(rs));
             } return eventos;
         }catch (SQLException e){
-            throw new PersistenciaException("No fue posibkle obtener los eventos." +
+            throw new PersistenciaException("No fue posible obtener los eventos." +
                     "Verifique la conexion con la base de datos.");
         }
     }
     @Override public void insertar (Evento evento) throws PersistenciaException{
-
+        try (Connection con=ConexionBD.getConnection();
+        PreparedStatement ps=con.prepareStatement(SQL_INSERTAR)){
+            ps.setInt(1,idTipoDe(evento));
+            asignarDatos(ps,evento,2);
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaException("No fue posible registrar la habitacion "+
+                    evento.getCodigo()+".",e);
+        }
     }
     @Override public void editar(Evento evento) throws PersistenciaException{
-
+        try (Connection con=ConexionBD.getConnection();
+        PreparedStatement ps= con.prepareStatement(SQL_EDITAR)){
+            asignarDatos(ps,evento,1);
+            ps.setInt(8,evento.getId());
+            if (ps.executeUpdate()==0){
+                throw new PersistenciaException("No fue posible editar el evento: "+
+                        "ya no existe en la base de datos.");
+            }
+        }catch (SQLException e){
+            throw new PersistenciaException("No fue posible editar el evento "+
+                    evento.getCodigo()+".",e);
+        }
     }
     @Override public void eliminar(int id) throws PersistenciaException{
-
+        try (Connection con=ConexionBD.getConnection();
+        PreparedStatement ps = con.prepareStatement(SQL_ELIMINAR)){
+            ps.setInt(1,id);
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaException("No fue posible eliminar el evento. ",e);
+        }
     }
     private Evento crearDesdeFila(ResultSet rs) throws SQLException {
         int tipoEvento = rs.getInt("tipo_evento");
@@ -86,9 +107,35 @@ public class EventoImpl implements EventoDAO{
         }else {
             throw new SQLException("Tipo de evento desconocido: "+tipoEvento);
         }
-        evento.setId(codigo);
+        evento.setId(rs.getInt("id"));
         return evento;
     }
-    //codigo,fecha,cantidad_invitados,horario,estado,ceremonia_en_lugar,pisos_torta," +
-    //tematica,horas_musica,pasteleria,banda,ministro,equipo_audiovisual,
+    private void asignarDatos(PreparedStatement ps,Evento e, int inicio) throws SQLException{
+        ps.setString(inicio,e.getCodigo());
+        ps.setDate(inicio + 1, java.sql.Date.valueOf(e.getFecha()));
+        ps.setInt(inicio+2,e.getCantidadInvitados());
+        ps.setString(inicio+3,e.getHorario());
+        ps.setString(inicio+4,e.getEstado());
+        ps.setString(inicio+5,e.getRutCliente());
+        if (e instanceof Matrimonio matrimonio){
+            ps.setBoolean(inicio+6,matrimonio.isCeremoniaEnLugar());
+            ps.setInt(inicio+7,matrimonio.getPisosTorta());
+            ps.setBoolean(inicio+8,matrimonio.isPasteleria());
+            ps.setBoolean(inicio+9,matrimonio.isBanda());
+            ps.setBoolean(inicio+10,matrimonio.isMinistro());
+        }else if (e instanceof Cumpleanios cumpleanios){
+            ps.setString(inicio+6,cumpleanios.getTematica());
+            ps.setInt(inicio+7,cumpleanios.getHorasMusica());
+            ps.setBoolean(inicio+8,cumpleanios.isPasteleria());
+            ps.setBoolean(inicio+9,cumpleanios.isBanda());
+            ps.setBoolean(inicio+10,cumpleanios.isMinistro());
+        }else if (e instanceof Corporativo corporativo){
+            ps.setString(inicio+6,corporativo.getEquipoAudiovisual());
+            ps.setInt(inicio+7,corporativo.getCoffeBreaks());
+        }
+    }
+    private int idTipoDe(Evento evento) {
+        return (evento instanceof Matrimonio) ? TIPO_MATRIMONIO
+                : (evento instanceof Cumpleanios) ? TIPO_CUMPLEANIOS : TIPO_CORPORATIVO;
+    }
 }

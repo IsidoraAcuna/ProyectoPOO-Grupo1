@@ -71,12 +71,12 @@ public class Matrimonio extends Evento implements ConProveedorExterno{
     @Override public double calcularCostoTotal(){
         if (getHorario().equals("cena")) {
             if (ceremoniaEnLugar) {
-                return 1.15*(costoPorInvitado * getCantidad_invitados() + costoCeremoniaEnLugar + costoPorPisoTorta * getPisosTorta());
-            }return 1.15*(costoPorInvitado * getCantidad_invitados() + costoPorPisoTorta * getPisosTorta());
+                return 1.15*(costoPorInvitado * getCantidadInvitados() + costoCeremoniaEnLugar + costoPorPisoTorta * getPisosTorta());
+            }return 1.15*(costoPorInvitado * getCantidadInvitados() + costoPorPisoTorta * getPisosTorta());
         }
         else if (ceremoniaEnLugar) {
-            return costoPorInvitado * getCantidad_invitados() + costoCeremoniaEnLugar + costoPorPisoTorta * getPisosTorta();
-        }return costoPorInvitado * getCantidad_invitados() + costoPorPisoTorta * getPisosTorta();
+            return costoPorInvitado * getCantidadInvitados() + costoCeremoniaEnLugar + costoPorPisoTorta * getPisosTorta();
+        }return costoPorInvitado * getCantidadInvitados() + costoPorPisoTorta * getPisosTorta();
     }
     int count=0;
     @Override public void proveedoresRequeridos() {

@@ -9,13 +9,13 @@ public class Cumpleanios extends Evento implements ConProveedorExterno {
     private static final double costoPorInvitado=18000;
     private static final double costoPorHoraMusica=90000;
     private String tematica;
-    private double horasMusica;
+    private int horasMusica;
     private boolean pasteleria;
     private boolean banda;
     private boolean ministro;
 
     public Cumpleanios() {}
-    public Cumpleanios(String codigo,LocalDate fecha, int cantidad_invitados, String horario, String estado,String rut_cliente,String tematica, double horasMusica, boolean pasteleria, boolean banda, boolean ministro) {
+    public Cumpleanios(String codigo,LocalDate fecha, int cantidad_invitados, String horario, String estado,String rut_cliente,String tematica, int horasMusica, boolean pasteleria, boolean banda, boolean ministro) {
         super(codigo,fecha, cantidad_invitados, horario,estado,rut_cliente);
         this.tematica = tematica;
         this.horasMusica = horasMusica;
@@ -40,10 +40,10 @@ public class Cumpleanios extends Evento implements ConProveedorExterno {
         }
         this.tematica = tematica;
     }
-    public double getHorasMusica() {
+    public int getHorasMusica() {
         return horasMusica;
     }
-    public void setHorasMusica(double horasMusica) {
+    public void setHorasMusica(int horasMusica) {
         if (horasMusica < 0 || horasMusica > 4) {
             throw new IllegalArgumentException("Las horas de musica deben estra dentro del rangp de 0 a 4 horas.");
         }
@@ -76,8 +76,8 @@ public class Cumpleanios extends Evento implements ConProveedorExterno {
 
     @Override public double calcularCostoTotal(){
         if (getHorario().equals("cena")) {
-            return 1.15*(costoPorInvitado*getCantidad_invitados()+costoPorHoraMusica*horasMusica);
-        }return costoPorInvitado*getCantidad_invitados()+costoPorHoraMusica*horasMusica;
+            return 1.15*(costoPorInvitado*getCantidadInvitados()+costoPorHoraMusica*horasMusica);
+        }return costoPorInvitado*getCantidadInvitados()+costoPorHoraMusica*horasMusica;
     }
     int count=0;
     @Override public void proveedoresRequeridos() {

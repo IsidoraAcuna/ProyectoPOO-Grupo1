@@ -2,21 +2,32 @@ package org.example.centroeventoslosaromos.model;
 import java.time.LocalDate;
 
 public abstract class Evento {
+    private int id;
     private String codigo;
     private LocalDate fecha;
-    private int cantidad_invitados;
+    private int cantidadInvitados;
     private String horario;
     private String estado;
-    private String rut_cliente;
+    private String rutCliente;
 
     public Evento() {}
 
-    public Evento(String codigo,LocalDate fecha, int cantidad_invitados, String horario, String estado,String rut_cliente) {
+    public Evento(String codigo,LocalDate fecha, int cantidadInvitados, String horario, String estado,String rutCliente) {
         this.fecha = fecha;
-        this.cantidad_invitados = cantidad_invitados;
+        this.cantidadInvitados = cantidadInvitados;
         this.horario = horario;
         this.estado = estado;
-        this.rut_cliente=rut_cliente;
+        this.rutCliente=rutCliente;
+    }
+
+    public int getId() {
+        return id;}
+
+    public void setId(int id) {
+        if (id<=0){
+            throw new IllegalArgumentException("El id del evento no puede ser menor o igual a cero.");
+        }
+        this.id = id;
     }
 
     public String getCodigo() {
@@ -64,14 +75,14 @@ public abstract class Evento {
         this.fecha = fecha;
     }
 
-    public int getCantidad_invitados() {
-        return cantidad_invitados;
+    public int getCantidadInvitados() {
+        return cantidadInvitados;
     }
-    public void setCantidad_invitados(int cantidad_invitados) {
-        if (cantidad_invitados<10||cantidad_invitados>30){
+    public void setcantidadInvitados(int cantidadInvitados) {
+        if (cantidadInvitados<10||cantidadInvitados>30){
             throw new IllegalArgumentException("La cantidad de invitados solo puede estar entre 10 y 30 invitados.");
         }
-        this.cantidad_invitados = cantidad_invitados;
+        this.cantidadInvitados = cantidadInvitados;
     }
 
     public String getHorario() {
@@ -108,15 +119,15 @@ public abstract class Evento {
         this.estado = estado;
     }
 
-    public String getRut_cliente() {
-        return rut_cliente;
+    public String getRutCliente() {
+        return rutCliente;
     }
 
-    public void setRut_cliente(String rut_cliente) {
-        if (rut_cliente.isEmpty()|| rut_cliente.equals(" ")){
+    public void getRutCliente(String rutCliente) {
+        if (rutCliente.isEmpty()|| rutCliente.equals(" ")){
             throw new IllegalArgumentException("El estado del evento no puede quedar vacio");
         }
-        this.rut_cliente = rut_cliente;
+        this.rutCliente = rutCliente;
     }
 
     public abstract String getTipo();

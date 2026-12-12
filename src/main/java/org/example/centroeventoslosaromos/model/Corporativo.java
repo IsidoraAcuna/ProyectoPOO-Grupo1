@@ -11,8 +11,8 @@ public class Corporativo extends Evento{
     private int coffeBreaks;
 
     public Corporativo() {}
-    public Corporativo(String codigo,LocalDate fecha, int cantidad_invitados, String horario,String estado,String rut_cliente ,String equipoAudiovisual, int coffeBreaks) {
-        super(codigo,fecha, cantidad_invitados, horario,estado,rut_cliente);
+    public Corporativo(String codigo,LocalDate fecha, int cantidad_invitados, String horario,String estado,String rutCliente, String equipoAudiovisual, int coffeBreaks) {
+        super(codigo,fecha, cantidad_invitados, horario,estado,rutCliente);
         this.equipoAudiovisual = equipoAudiovisual;
         this.coffeBreaks = coffeBreaks;
     }
@@ -46,11 +46,11 @@ public class Corporativo extends Evento{
     @Override public double calcularCostoTotal() {
         if (getHorario().equals("cena")) {
             if (equipoAudiovisual.equals("completo")){
-                return 1.15*(costoPorInvitado * getCantidad_invitados() + costoUsoEquipoCompleto + costoPorCofeeBreak * getCantidad_invitados() * coffeBreaks);
-            }return 1.15*(costoPorInvitado * getCantidad_invitados() + costoPorCofeeBreak * getCantidad_invitados() * coffeBreaks);
+                return 1.15*(costoPorInvitado * getCantidadInvitados() + costoUsoEquipoCompleto + costoPorCofeeBreak * getCantidadInvitados() * coffeBreaks);
+            }return 1.15*(costoPorInvitado * getCantidadInvitados() + costoPorCofeeBreak * getCantidadInvitados() * coffeBreaks);
         }
         else if (equipoAudiovisual.equals("completo")){
-            return costoPorInvitado * getCantidad_invitados() + costoUsoEquipoCompleto + costoPorCofeeBreak * getCantidad_invitados() * coffeBreaks;
-        }return costoPorInvitado * getCantidad_invitados() + costoPorCofeeBreak * getCantidad_invitados() * coffeBreaks;
+            return costoPorInvitado * getCantidadInvitados() + costoUsoEquipoCompleto + costoPorCofeeBreak * getCantidadInvitados() * coffeBreaks;
+        }return costoPorInvitado * getCantidadInvitados() + costoPorCofeeBreak * getCantidadInvitados() * coffeBreaks;
     }
 }

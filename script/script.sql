@@ -9,6 +9,7 @@ CREATE TABLE CLIENTE (
 );
 
 CREATE TABLE EVENTO (
+    id                 INT NOT NULL AUTO_INCREMENT,
     tipo_evento        INT NOT NULL,
     codigo             VARCHAR(11) NOT NULL,
     fecha              DATE        NOT NULL, 
@@ -25,7 +26,7 @@ CREATE TABLE EVENTO (
     ministro           BOOLEAN     NOT NULL,
     equipo_audiovisual VARCHAR(10) CHECK (equipo_audiovisual IN ('basico', 'completo')), 
     coffe_breaks       INT CHECK (coffe_breaks BETWEEN 1 AND 4),
-    CONSTRAINT EVENTO_PK         PRIMARY KEY (codigo),
+    CONSTRAINT EVENTO_PK         PRIMARY KEY (id),
     CONSTRAINT EVENTO_CLIENTE_FK FOREIGN KEY (rut_cliente) REFERENCES CLIENTE (rut)
 );
 INSERT INTO CLIENTE (rut,nombre_o_razon_social,telefono) VALUES ("18.536.231-6","Miguel Gonzales","987639127");
