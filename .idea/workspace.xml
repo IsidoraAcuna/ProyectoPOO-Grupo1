@@ -4,40 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f7030e4c-fe88-475c-857b-44b337bfec1d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/apuntes_reglas_de_negocios/Apuntes del proyecto examen.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/centroeventoslosaromos/formulario-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/centroeventoslosaromos/formulario-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/centroeventoslosaromos/visualizacion-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/centroeventoslosaromos/visualizacion-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mvnw" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mvnw.cmd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/script/script.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/AppCentroDeEventos.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/Launcher.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/PruebaConexion.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/controller/FormularioEventoController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/controller/VistaVisualizacionController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/dao/EventoDAO.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/dao/EventoImpl.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/dao/PersistenciaException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/database/ConexionBD.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/model/ConProveedorExterno.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/model/Corporativo.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/model/Cumpleanios.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/model/Evento.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/centroeventoslosaromos/model/Matrimonio.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/org/example/centroeventoslosaromos/formulario-view.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/org/example/centroeventoslosaromos/visualizacion-view.fxml" beforeDir="false" />
-    </list>
+    <list default="true" id="2d1fad52-587e-4254-8349-501ca8d73f7c" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -51,6 +18,9 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3NNV5OTa2qCMiBQCCNL46LpYkXL" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
