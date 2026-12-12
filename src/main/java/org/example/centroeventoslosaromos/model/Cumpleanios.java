@@ -15,8 +15,8 @@ public class Cumpleanios extends Evento implements ConProveedorExterno {
     private boolean ministro;
 
     public Cumpleanios() {}
-    public Cumpleanios(LocalDate fecha, int cantidad_invitados, String horario, String estado, String tematica, double horasMusica, boolean pasteleria, boolean banda, boolean ministro) {
-        super(fecha, cantidad_invitados, horario,estado);
+    public Cumpleanios(String codigo,LocalDate fecha, int cantidad_invitados, String horario, String estado,String rut_cliente,String tematica, double horasMusica, boolean pasteleria, boolean banda, boolean ministro) {
+        super(codigo,fecha, cantidad_invitados, horario,estado,rut_cliente);
         this.tematica = tematica;
         this.horasMusica = horasMusica;
         this.pasteleria = pasteleria;

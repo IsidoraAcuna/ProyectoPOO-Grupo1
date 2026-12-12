@@ -16,8 +16,9 @@ public class Matrimonio extends Evento implements ConProveedorExterno{
     private boolean ministro;
 
     public Matrimonio() {}
-    public Matrimonio(LocalDate fecha, int cantidad_invitados, String horario, String estado, boolean ceremoniaEnLugar, int pisosTorta, boolean pasteleria, boolean banda, boolean ministro) {
-        super(fecha, cantidad_invitados, horario,estado);
+
+    public Matrimonio(String codigo,LocalDate fecha, int cantidad_invitados, String horario, String estado, String rut_cliente,boolean ceremoniaEnLugar, int pisosTorta, boolean pasteleria, boolean banda, boolean ministro) {
+        super(codigo,fecha, cantidad_invitados, horario,estado,rut_cliente);
         this.ceremoniaEnLugar = ceremoniaEnLugar;
         this.pisosTorta = pisosTorta;
         this.pasteleria = pasteleria;

@@ -1,30 +1,66 @@
 package org.example.centroeventoslosaromos.model;
-import java.security.SecureRandom;
 import java.time.LocalDate;
 
 public abstract class Evento {
-    SecureRandom secureRandom = new SecureRandom();
-    private String id_evento= "EV-";
-    private int digito= secureRandom.nextInt(1000);
-
+    private String codigo;
     private LocalDate fecha;
     private int cantidad_invitados;
     private String horario;
     private String estado;
+    private String rut_cliente;
 
     public Evento() {}
 
-    public Evento(LocalDate fecha, int cantidad_invitados, String horario, String estado) {
+    public Evento(String codigo,LocalDate fecha, int cantidad_invitados, String horario, String estado,String rut_cliente) {
         this.fecha = fecha;
         this.cantidad_invitados = cantidad_invitados;
         this.horario = horario;
         this.estado = estado;
+        this.rut_cliente=rut_cliente;
+    }
+
+    public String getCodigo() {
+        return codigo;}
+
+    public void setCodigo(String codigo) {
+        if (codigo == null || codigo.trim().isEmpty()) {
+            throw new IllegalArgumentException("El codigo del evento no puede estar vacio.");
+        }
+        codigo = codigo.trim();
+        if (codigo.length() != 11) {
+            throw new IllegalArgumentException("Codigo invalido.");
+        }
+
+        String iniciales = codigo.substring(0, 3);
+        String anioStr = codigo.substring(3, 7);
+        String simbolo = codigo.substring(7, 8);
+        String digitos = codigo.substring(8, 11);
+        if (!iniciales.equals("EV-") || !simbolo.equals("-")) {
+            throw new IllegalArgumentException("Codigo invalido.");
+        }
+        try {
+            int anio = Integer.parseInt(anioStr);
+            if (anio < 2026 || anio > 2050) {
+                throw new IllegalArgumentException("Codigo invalido.");
+            }
+            for (char c : digitos.toCharArray()) {
+                if (!Character.isDigit(c)) {
+                    throw new IllegalArgumentException("Codigo invalido.");
+                }
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Codigo invalido.");
+        }
+        this.codigo = codigo;
     }
 
     public LocalDate getFecha() {
         return fecha;
     }
     public void setFecha(LocalDate fecha) {
+        if (fecha==null){
+            throw new IllegalArgumentException("Es obligatorio ingresar una fecha para poder registrar un evento, este campo no puede quedar vacio.");
+        }
         this.fecha = fecha;
     }
 
@@ -72,11 +108,15 @@ public abstract class Evento {
         this.estado = estado;
     }
 
-    public String getId_evento() {
-        return id_evento;
+    public String getRut_cliente() {
+        return rut_cliente;
     }
-    public void setId_evento(String id_evento) {
-        this.id_evento ="EV-"+String.valueOf(fecha.getYear()) +"-"+ String.valueOf(digito);
+
+    public void setRut_cliente(String rut_cliente) {
+        if (rut_cliente.isEmpty()|| rut_cliente.equals(" ")){
+            throw new IllegalArgumentException("El estado del evento no puede quedar vacio");
+        }
+        this.rut_cliente = rut_cliente;
     }
 
     public abstract String getTipo();
