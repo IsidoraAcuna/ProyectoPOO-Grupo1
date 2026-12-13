@@ -18,167 +18,188 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="916.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.FormularioEventoController">
-      <ScrollPane hbarPolicy="NEVER" prefHeight="916.0" prefWidth="640.0" vbarPolicy="ALWAYS">
+<AnchorPane prefHeight="650.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.FormularioEventoController">
+   <children>
+      <ScrollPane fitToWidth="true" layoutX="5.333333333333333" layoutY="8.0" prefHeight="500.0" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <cursor>
             <Cursor fx:constant="HAND" />
          </cursor>
-      <content>
-               <VBox fillWidth="false" prefHeight="908.0" prefWidth="627.0" spacing="20.0">
-                  <padding>
-                     <Insets bottom="16.0" left="20.0" right="16.0" top="16.0" />
-                  </padding>
-                        <Label fx:id="lblTituloFormulario" alignment="CENTER" prefHeight="27.0" prefWidth="569.0" text="Formulario registro de eventos" textAlignment="CENTER" wrapText="true">
+         <content>
+            <VBox prefWidth="640.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+               </padding>
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="55.0" prefWidth="681.0">
+                     <padding>
+                        <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                     </padding>
+                     <children>
+                        <Label fx:id="lblTituloFormulario" prefHeight="27.0" prefWidth="708.0" text="Formulario registro de eventos">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                     <TitledPane animated="false" collapsible="false" prefHeight="294.0" prefWidth="623.0" text="Datos Comunes del Evento">
-                        <content>
-                           <GridPane hgap="12.0" prefHeight="268.0" prefWidth="0.0" vgap="10.0">
-                             <columnConstraints>
-                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                             </columnConstraints>
-                             <rowConstraints>
-                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                             </rowConstraints>
-                                 <Label text="Codigo del evento" />
-                                 <Label text="Tipo de Evento:" GridPane.rowIndex="2" />
-                                 <Label text="Fecha:" GridPane.rowIndex="3" />
-                                 <Label text="Cantidad Invitados:" GridPane.rowIndex="4" />
-                                 <Label text="Horario:" GridPane.rowIndex="5" />
-                                 <Label text="Estado actual:" GridPane.rowIndex="6" />
-                                 <TextField fx:id="txtCodigo" editable="false" prefHeight="25.0" prefWidth="240.0" promptText="Formato &quot;EV-2026-003&quot;" GridPane.columnIndex="1">
-                        <GridPane.margin>
-                           <Insets right="55.0" />
-                        </GridPane.margin>
-                     </TextField>
-                                 <TextField fx:id="txtInvitados" prefHeight="25.0" prefWidth="248.0" promptText="Entre 10 y 30" GridPane.columnIndex="1" GridPane.rowIndex="4">
-                        <GridPane.margin>
-                           <Insets right="55.0" />
-                        </GridPane.margin>
-                     </TextField>
-                                 <DatePicker fx:id="dpFecha" prefHeight="25.0" prefWidth="223.0" promptText="Seleccione fecha" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                 <ComboBox fx:id="cbHorario" prefHeight="25.0" prefWidth="223.0" promptText="Selecione un horario" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                                 <ComboBox fx:id="cbEstado" prefHeight="25.0" prefWidth="223.0" promptText="Seleccione el estado actual" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                     <ComboBox fx:id="cbTipo" prefHeight="25.0" prefWidth="223.0" promptText="Seleccione un tipo de evento" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                     <Label text="Rut de cliente asosiado a evento:" GridPane.rowIndex="1" />
-                     <TextField fx:id="txtCliente" promptText="Solo rut de clientes ya registrados" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                        <GridPane.margin>
-                           <Insets right="55.0" />
-                        </GridPane.margin>
-                     </TextField>
-                           </GridPane>
-                        </content>
-                     </TitledPane>
-                     <TitledPane fx:id="paneCorporativo" animated="false" collapsible="false" prefHeight="112.0" prefWidth="623.0" text="Datos Evento Corporativo">
-                       <content>
-                         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="64.0" prefWidth="606.0">
-                                 <GridPane hgap="12.0" layoutX="14.0" layoutY="14.0" prefHeight="50.0" prefWidth="574.0" vgap="10.0">
-                                   <columnConstraints>
-                                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                   </columnConstraints>
-                                   <rowConstraints>
-                                     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                   </rowConstraints>
-                                       <Label prefHeight="17.0" prefWidth="147.0" text="Equipo Audiovisual" />
-                                       <ComboBox fx:id="cbEquipoAudiovisual" prefHeight="25.0" prefWidth="223.0" promptText="basico / completo" GridPane.columnIndex="1" />
-                                       <Label text="Coffee Breaks:" GridPane.rowIndex="1" />
-                                       <TextField fx:id="txtCoffeeBreaks" promptText="Entre 1 y 4" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                           <GridPane.margin>
-                              <Insets right="55.0" />
-                           </GridPane.margin>
-                        </TextField>
-                                 </GridPane>
-                           </AnchorPane>
-                       </content>
-                     </TitledPane>
-                     <TitledPane fx:id="paneCumpleanios" animated="false" collapsible="false" prefHeight="108.0" prefWidth="623.0" text="Datos Evento Cumpleaños">
-                        <content>
-                           <GridPane hgap="12.0" prefHeight="80.0" prefWidth="621.0" vgap="10.0">
-                             <columnConstraints>
-                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                             </columnConstraints>
-                             <rowConstraints>
-                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                             </rowConstraints>
-                                 <Label text="Temática:" />
-                                 <ComboBox fx:id="cbTematica" prefHeight="25.0" prefWidth="223.0" promptText="clasica / tematica / sorpresa" GridPane.columnIndex="1" />
-                                 <Label text="Horas de Música:" GridPane.rowIndex="1" />
-                                 <TextField fx:id="txtHorasMusica" promptText="Entre 1 y 4" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                        <GridPane.margin>
-                           <Insets right="55.0" />
-                        </GridPane.margin>
-                     </TextField>
-                           </GridPane>
-                        </content>
-                     </TitledPane>
-                     <TitledPane fx:id="paneMatrimonio" animated="false" collapsible="false" prefHeight="106.0" prefWidth="623.0" text="Datos Evento Matrimonio">
-                        <content>
-                           <GridPane hgap="12.0" vgap="10.0">
-                             <columnConstraints>
-                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                             </columnConstraints>
-                             <rowConstraints>
-                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                             </rowConstraints>
-                                 <Label text="Ceremonia en el lugar:" />
-                                 <CheckBox fx:id="chkCeremonia" mnemonicParsing="false" text="Sí, incluir ceremonia en evento" GridPane.columnIndex="1" />
-                                 <Label text="Pisos de Torta:" GridPane.rowIndex="1" />
-                                 <TextField fx:id="txtPisosTorta" promptText="Entre 1 y 5" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                        <GridPane.margin>
-                           <Insets right="55.0" />
-                        </GridPane.margin>
-                     </TextField>
-                           </GridPane>
-                        </content>
-                     </TitledPane>
-                     <TitledPane fx:id="paneProveedores" animated="false" collapsible="false" prefHeight="68.0" prefWidth="623.0" text="Proveedores Externos Evento">
-                       <content>
-                         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="27.0" prefWidth="621.0">
-                                 <HBox layoutX="18.0" layoutY="1.0" prefHeight="27.0" prefWidth="549.0" spacing="155.0">
-                                    <padding>
-                                       <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                                    </padding>
-                                       <CheckBox fx:id="chkMinistro" mnemonicParsing="false" text="Ministro de fe" />
-                                       <CheckBox fx:id="chkBanda" mnemonicParsing="false" text="Banda">
-                           <HBox.margin>
-                              <Insets />
-                           </HBox.margin>
-                        </CheckBox>
-                                       <CheckBox fx:id="chkPasteleria" mnemonicParsing="false" text="Pastelería">
-                           <HBox.margin>
-                              <Insets />
-                           </HBox.margin>
-                        </CheckBox>
-                                 </HBox>
-                           </AnchorPane>
-                       </content>
-                     </TitledPane>
-                     <HBox prefHeight="39.0" prefWidth="605.0" spacing="210.0">
-                           <Button fx:id="btnGuardar" contentDisplay="CENTER" mnemonicParsing="false" onAction="#finalizarGuardar" prefHeight="25.0" prefWidth="90.0" text="Guardar" HBox.hgrow="ALWAYS" />
-               <Label />
-                           <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="90.0" text="Cancelar">
-                              <HBox.margin>
-                                 <Insets />
-                              </HBox.margin>
-               </Button>
-                     </HBox>
-            <Label fx:id="lblMensajeFormulario" prefHeight="40.0" prefWidth="591.0" />
-               </VBox>
-      </content>
+                     </children>
+                  </VBox>
+                  <TitledPane animated="false" collapsible="false" prefHeight="145.0" prefWidth="623.0" text="1. Datos del Cliente">
+                    <content>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="115.0" prefWidth="621.0">
+                           <children>
+                              <GridPane hgap="12.0" layoutX="7.0" layoutY="14.0" vgap="10.0">
+                                <columnConstraints>
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                  <RowConstraints maxHeight="30.666671752929688" minHeight="10.0" prefHeight="30.666671752929688" vgrow="SOMETIMES" />
+                                  <RowConstraints maxHeight="32.66667175292969" minHeight="10.0" prefHeight="29.333328247070312" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                </rowConstraints>
+                                 <children>
+                                    <Label text="Cliente registrado:" />
+                                    <ComboBox fx:id="cmbClienteExistente" prefHeight="25.0" prefWidth="128.0" promptText="Seleccionar o nuevo..." GridPane.columnIndex="1" />
+                                    <Label text="RUT:" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtRut" text="Ej: 12.345.678-9" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                 </children>
+                              </GridPane>
+                              <Label layoutX="280.0" layoutY="21.0" prefHeight="17.0" prefWidth="143.0" text="Nombre / Razón Social:" />
+                              <TextField fx:id="txtNombreCliente" layoutX="421.0" layoutY="17.0" prefHeight="25.0" prefWidth="176.0" text="Nombre completo o empresa" />
+                              <Label layoutX="278.0" layoutY="57.0" text="Teléfono:" />
+                              <TextField fx:id="txtTelefono" layoutX="421.0" layoutY="53.0" text="9 dígitos" />
+                           </children>
+                        </AnchorPane>
+                    </content>
+                  </TitledPane>
+                  <TitledPane animated="false" collapsible="false" prefHeight="217.0" prefWidth="623.0" text="2. Datos Comunes del Evento">
+                     <content>
+                        <GridPane hgap="12.0" prefHeight="155.0" prefWidth="606.0" vgap="10.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="ID Evento:" />
+                              <Label text="Tipo de Evento:" GridPane.rowIndex="1" />
+                              <Label text="Fecha" GridPane.rowIndex="2" />
+                              <Label text="Cantidad Invitados:" GridPane.rowIndex="3" />
+                              <Label text="Horario:" GridPane.rowIndex="4" />
+                              <Label text="Estado:" GridPane.rowIndex="5" />
+                              <TextField fx:id="txtIdEvento" prefHeight="25.0" prefWidth="240.0" promptText="Ingrese su ID..." GridPane.columnIndex="1" />
+                              <TextField fx:id="txtInvitados" prefHeight="25.0" prefWidth="226.0" text="Entre 10 y 30" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <DatePicker fx:id="dpFecha" prefHeight="25.0" prefWidth="170.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <ComboBox fx:id="cmbHorario" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <ComboBox fx:id="cmbEstado" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                              <ComboBox fx:id="cmbTipoEvento" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                           </children>
+                        </GridPane>
+                     </content>
+                  </TitledPane>
+                  <TitledPane fx:id="paneCorporativo" animated="false" collapsible="false" prefHeight="118.0" prefWidth="623.0" text="3A. Datos Evento Corporativo">
+                    <content>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="40.0" prefWidth="621.0">
+                           <children>
+                              <GridPane hgap="12.0" layoutX="14.0" layoutY="14.0" prefHeight="90.0" prefWidth="332.0" vgap="10.0">
+                                <columnConstraints>
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                </rowConstraints>
+                                 <children>
+                                    <Label prefHeight="17.0" prefWidth="147.0" text="Equipo Audiovisual" />
+                                    <ComboBox fx:id="cmbEquipoAudiovisual" prefWidth="150.0" promptText="basico / completo" GridPane.columnIndex="1" />
+                                    <Label text="Coffee Breaks:" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtCoffeeBreaks" text="Entre 1 y 4" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </AnchorPane>
+                    </content>
+                  </TitledPane>
+                  <TitledPane fx:id="paneCumpleanios" animated="false" collapsible="false" prefHeight="112.0" prefWidth="623.0" text="3B. Datos Evento Cumpleaños">
+                     <content>
+                        <GridPane hgap="12.0" vgap="10.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="Temática:" />
+                              <ComboBox fx:id="cmbTematica" prefWidth="150.0" promptText="clasica / tematica / sorpresa" GridPane.columnIndex="1" />
+                              <Label text="Horas de Música:" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtHorasMusica" text="Entre 1 y 4" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                           </children>
+                        </GridPane>
+                     </content>
+                  </TitledPane>
+                  <TitledPane fx:id="paneMatrimonio" animated="false" collapsible="false" prefHeight="95.0" prefWidth="623.0" text="3C. Datos Evento Matrimonio">
+                     <content>
+                        <GridPane hgap="12.0" vgap="10.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="Ceremonia en el lugar:" />
+                              <CheckBox fx:id="chkCeremonia" mnemonicParsing="false" text="Sí, incluir ceremonia" GridPane.columnIndex="1" />
+                              <Label text="Pisos de Torta:" GridPane.rowIndex="1" />
+                              <TextField fx:id="txtPisosTorta" text="Entre 1 y 5" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                           </children>
+                        </GridPane>
+                     </content>
+                  </TitledPane>
+                  <TitledPane fx:id="paneProveedores" animated="false" collapsible="false" prefHeight="87.0" prefWidth="623.0" text="4. Proveedores Externos Evento">
+                    <content>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="61.0" prefWidth="621.0">
+                           <children>
+                              <HBox layoutX="33.0" layoutY="14.0" prefHeight="27.0" prefWidth="278.0" spacing="20.0">
+                                 <padding>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </padding>
+                                 <children>
+                                    <CheckBox fx:id="chkMinistro" mnemonicParsing="false" text="Ministro de fe" />
+                                    <CheckBox fx:id="chkBanda" mnemonicParsing="false" text="Banda" />
+                                    <CheckBox fx:id="chkPasteleria" mnemonicParsing="false" text="Pastelería" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </AnchorPane>
+                    </content>
+                  </TitledPane>
+                  <HBox prefHeight="39.0" prefWidth="605.0">
+                     <children>
+                        <Button fx:id="btnGuardar" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="25.0" prefWidth="89.0" text="Guardar" HBox.hgrow="ALWAYS" />
+                        <HBox prefHeight="67.0" prefWidth="159.0" />
+                        <Button fx:id="btnCancelar" mnemonicParsing="false" text="Cancelar" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </content>
       </ScrollPane>
+   </children>
 </AnchorPane>
