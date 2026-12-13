@@ -18,7 +18,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="900.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.FormularioEventoController">
+<AnchorPane prefHeight="900.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.FormularioEventoController">
       <ScrollPane hbarPolicy="ALWAYS" prefHeight="916.0" prefWidth="647.0" vbarPolicy="ALWAYS">
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="471.0" prefWidth="215.0">

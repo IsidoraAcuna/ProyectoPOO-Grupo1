@@ -10,8 +10,8 @@ import java.io.IOException;
 public class AppCentroDeEventos extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(AppCentroDeEventos.class.getResource("formulario-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
+        FXMLLoader fxmlLoader = new FXMLLoader(AppCentroDeEventos.class.getResource("visualizacion-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 800, 500);
         stage.setTitle("Centro de eventos los Aromos");
         stage.setScene(scene);
         stage.show();
