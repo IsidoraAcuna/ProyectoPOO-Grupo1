@@ -123,7 +123,7 @@ public class FormularioEventoController {
                     tipo == 1 ? numero(txtCoffeeBreaks) : null
             };
             ejecutar(con, "INSERT INTO CLIENTE VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE "
-                            + "nombre_o_razon_social = VALUES(nombre_o_razon_social), telefono = VALUES(telefono)",
+                            + "rut = VALUES(rut), nombre_o_razon_social = VALUES(nombre_o_razon_social), telefono = VALUES(telefono)",
                     txtRut.getText().trim(), txtNombreCliente.getText().trim(), txtTelefono.getText().trim());
 
             if (txtIdEvento.getText().isEmpty()) {
