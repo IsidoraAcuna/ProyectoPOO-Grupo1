@@ -12,6 +12,7 @@ import java.sql.*;
 public class VistaVisualizacionController {
     @FXML private TableView<String[]> tblEventos;
     @FXML private TableColumn<String[], String> colCodigo, colTipo, colCliente, colFecha, colEstado;
+    @FXML private TableColumn<String[],String> colCosto;
     @FXML private TextField txtBuscador;
     @FXML private Label lblMensaje;
     @FXML private Pane paneConfirmacion;
@@ -23,6 +24,7 @@ public class VistaVisualizacionController {
         columna(colCliente, 3);
         columna(colFecha, 4);
         columna(colEstado, 5);
+        columna(colCosto,6);
         txtBuscador.clear();
         txtBuscador.textProperty().addListener((o, antes, ahora) -> cargarEventos());
         lblMensaje.setText("");
@@ -35,7 +37,7 @@ public class VistaVisualizacionController {
     }
 
     private void cargarEventos() {
-        String sql = "SELECT e.id, e.codigo, e.tipo_evento, e.rut_cliente, e.fecha, e.estado "
+        String sql = "SELECT e.id, e.codigo, e.tipo_evento, e.rut_cliente, e.fecha, e.estado"
                 + "FROM EVENTO e JOIN CLIENTE c ON c.rut = e.rut_cliente "
                 + "WHERE CONCAT_WS(' ', e.id, e.codigo, e.rut_cliente, c.nombre_o_razon_social) LIKE ?";
         String[] tipos = {"Corporativo", "Cumpleaños", "Matrimonio"};
