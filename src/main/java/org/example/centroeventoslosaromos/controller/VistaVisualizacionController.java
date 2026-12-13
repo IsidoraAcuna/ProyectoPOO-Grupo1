@@ -11,7 +11,6 @@ import org.example.centroeventoslosaromos.model.Matrimonio;
 import org.example.centroeventoslosaromos.model.Cumpleanios;
 import org.example.centroeventoslosaromos.model.Corporativo;
 
-import java.awt.event.ActionEvent;
 import java.time.LocalDate;
 
 public class VistaVisualizacionController {
