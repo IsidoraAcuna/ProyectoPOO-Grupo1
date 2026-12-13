@@ -8,6 +8,8 @@ import javafx.stage.Stage;
 import org.example.centroeventoslosaromos.database.ConexionBD;
 import java.sql.*;
 
+import java.time.LocalDate;
+
 public class VistaVisualizacionController {
     @FXML private TableView<String[]> tblEventos;
     @FXML private TableColumn<String[], String> colId, colTipo, colCliente, colFecha, colEstado;
