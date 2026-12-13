@@ -4,6 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.*;
 import javafx.scene.*;
 import javafx.scene.control.*;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import org.example.centroeventoslosaromos.database.ConexionBD;
 import java.sql.*;
@@ -14,7 +15,8 @@ public class VistaVisualizacionController {
     @FXML private TableView<String[]> tblEventos;
     @FXML private TableColumn<String[], String> colId, colTipo, colCliente, colFecha, colEstado;
     @FXML private TextField txtBuscador;
-    @FXML private Label lblMensaje, paneConfirmacion;
+    @FXML private Label lblMensaje;
+    @FXML private Pane paneConfirmacion;
 
     @FXML
     private void initialize() {
