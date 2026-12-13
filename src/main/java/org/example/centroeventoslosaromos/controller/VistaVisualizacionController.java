@@ -13,14 +13,14 @@ import java.time.LocalDate;
 
 public class VistaVisualizacionController {
     @FXML private TableView<String[]> tblEventos;
-    @FXML private TableColumn<String[], String> colId, colTipo, colCliente, colFecha, colEstado;
+    @FXML private TableColumn<String[], String> colCodigo, colTipo, colCliente, colFecha, colEstado;
     @FXML private TextField txtBuscador;
     @FXML private Label lblMensaje;
     @FXML private Pane paneConfirmacion;
 
     @FXML
     private void initialize() {
-        columna(colId, 1);
+        columna(colCodigo, 1);
         columna(colTipo, 2);
         columna(colCliente, 3);
         columna(colFecha, 4);
