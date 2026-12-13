@@ -1,0 +1,6 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.logical.LogicalDesign>
+   <object objectType="Entity" objectID="2B979D58-B5A5-7496-B9E9-2D83870D633A" name="EVENTO" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Entity" propertyParentId="AFFFE77B-5539-31DF-06FB-125351215C64" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Entity" objectID="D6D3D954-95CF-2BF7-35AA-A34A4D79B25C" name="CLIENTE" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Entity" propertyParentId="AFFFE77B-5539-31DF-06FB-125351215C64" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Relation" objectID="ABC7B1D2-B0E6-B7FF-423F-6511DF9812A8" name="Relation_1" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Relation" propertyParentId="AFFFE77B-5539-31DF-06FB-125351215C64" propertySourceId="D6D3D954-95CF-2BF7-35AA-A34A4D79B25C" propertyTargetId="2B979D58-B5A5-7496-B9E9-2D83870D633A"/>
+</oracle.dbtools.crest.model.design.logical.LogicalDesign>

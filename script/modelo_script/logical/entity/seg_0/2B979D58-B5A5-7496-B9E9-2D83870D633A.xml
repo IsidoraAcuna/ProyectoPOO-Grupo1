@@ -1,0 +1,254 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="2B979D58-B5A5-7496-B9E9-2D83870D633A" name="EVENTO">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:44:55 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_evento" id="85E7CBD5-9DFC-68A3-0C78-1BC96244F802">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:45:09 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>11</dataTypeSize>
+<ownDataTypeParameters>11,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha" id="AF04B8A3-8F9C-7C5A-C8E7-A1AFCE9D7A73">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:45:50 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cantidad_invitados" id="48A74243-6DEB-FC3D-C31C-34108305D0C3">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:46:15 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="horario" id="BDEADEE3-2677-D8F9-8B9F-99232C18A2F5">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:46:54 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<constraintName>ck_horario</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<listOfValues>
+<valueDef value="almuerzo" description="almuerzo"/>
+<valueDef value="cena" description="cena"/>
+</listOfValues>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="estado" id="70F1D072-455B-CD7B-1F41-21F8684F337B">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 03:02:43 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<constraintName>ck_estado</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>9</dataTypeSize>
+<listOfValues>
+<valueDef value="cotizado" description="cotizado"/>
+<valueDef value="pagado" description="pagado"/>
+<valueDef value="realizado" description="realizado"/>
+<valueDef value="reservado" description="reservado"/>
+</listOfValues>
+<ownDataTypeParameters>9,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="ceremonia_en_lugar" id="294569D6-3054-D5E7-5890-8732FB933ED4">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:59:35 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="pisos_torta" id="E1323BCC-18DF-F194-D1FC-34FF25211D4D">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:59:42 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<constraintName>ck_pisos_torta</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>5</endValue>
+</rangeDef>
+</listOfRanges>
+</Attribute>
+<Attribute name="tematica" id="E6FCD64F-C058-AC16-E23B-0E2183326BAC">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:48:13 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<constraintName>ck_tematica</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<listOfValues>
+<valueDef value="clasico" description="clasico"/>
+<valueDef value="sorpresa" description="sorpresa"/>
+<valueDef value="tematico" description="tematico"/>
+</listOfValues>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="horas_musica" id="7702D068-AFA2-1A3A-BDD6-4AD3D8577265">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:56:11 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<constraintName>ck_horas_musica</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>4</endValue>
+</rangeDef>
+</listOfRanges>
+</Attribute>
+<Attribute name="proveedores" id="F13DA048-8505-7A44-08B9-E1F63966A8AC">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:59:46 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>38</dataTypeSize>
+<ownDataTypeParameters>38,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="equipo_audiovisual" id="34EE0E0B-4547-619F-A950-7023473A7BE2">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:57:10 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<constraintName>ck_equipo_audiovisual</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<listOfValues>
+<valueDef value="basico" description="basico"/>
+<valueDef value="completo" description="completo"/>
+</listOfValues>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="coffe_breaks" id="3EEB311B-A1FA-D91F-4C7E-6120FA95834F">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:58:11 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<constraintName>ck_coffe_breaks</constraintName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>4</endValue>
+</rangeDef>
+</listOfRanges>
+</Attribute>
+<Attribute name="rut" id="3B8AEA23-8C13-BAAA-5C0C-7531E34CC539">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 03:01:58 UTC</createdTime>
+<generatorID>ABC7B1D2-B0E6-B7FF-423F-6511DF9812A8</generatorID>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<referedAttribute>08E67D79-EDB4-3D13-9214-885BDD0996B3</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>13</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="2A3815A8-1F93-52A7-99AD-A0CE3C10CADB" name="EVENTO PK">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:45:48 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>85E7CBD5-9DFC-68A3-0C78-1BC96244F802</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
