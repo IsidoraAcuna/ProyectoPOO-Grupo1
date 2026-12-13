@@ -70,13 +70,13 @@ public class FormularioEventoController {
         }
     }
 
-    public void cargarEvento(String id) {
+    public void cargarEvento(String codigo) {
         try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement("SELECT * FROM EVENTO WHERE id = ?")) {
-            ps.setString(1, id);
+             PreparedStatement ps = con.prepareStatement("SELECT * FROM EVENTO WHERE codigo = ?")) {
+            ps.setString(1, codigo);
             ResultSet rs = ps.executeQuery();
             if (!rs.next()) return;
-            txtIdEvento.setText(id);
+            txtIdEvento.setText(codigo);
             cmbClienteExistente.setValue(rs.getString("rut_cliente"));
             cargarCliente();
             cmbTipoEvento.getSelectionModel().select(rs.getInt("tipo_evento") - 1);
@@ -133,7 +133,7 @@ public class FormularioEventoController {
                         + "?, ".repeat(datos.length) + "'" + codigo + "')", datos);
             } else {
                 ejecutar(con, "UPDATE EVENTO SET " + columnas.replace(",", " = ?,")
-                        + " = ? WHERE id = " + Integer.parseInt(txtIdEvento.getText()), datos);
+                        + " = ? WHERE codigo = " + txtIdEvento.getText(), datos);
             }
             volver();
         } catch (Exception e) {
