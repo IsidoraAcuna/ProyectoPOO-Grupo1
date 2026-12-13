@@ -1,0 +1,62 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D59181EC-C5CE-41D3-B9C6-F7FB24892D01" name="CLIENTE">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 03:11:08 UTC</createdTime>
+<generatorID>D6D3D954-95CF-2BF7-35AA-A34A4D79B25C</generatorID>
+<ownerDesignName>modelo_script</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="rut" id="B8C327A0-84DC-8F55-373E-4722F9AB9B68">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 03:11:08 UTC</createdTime>
+<generatorID>08E67D79-EDB4-3D13-9214-885BDD0996B3</generatorID>
+<ownerDesignName>modelo_script</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>13</dataTypeSize>
+<ownDataTypeParameters>13,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_o_razon_social" id="97ABB828-2D9C-6F2C-F5C3-CDFBF092BB79">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 03:11:08 UTC</createdTime>
+<generatorID>B77A03C9-548D-03CA-F140-A228CAE5796C</generatorID>
+<ownerDesignName>modelo_script</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>38</dataTypeSize>
+<ownDataTypeParameters>38,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="telefono" id="64168F22-4C77-5F33-C274-ADF354055784">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 03:11:08 UTC</createdTime>
+<generatorID>FB221E77-5E9F-EDF8-44BA-39EAFA98AF35</generatorID>
+<ownerDesignName>modelo_script</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>9</dataTypeSize>
+<ownDataTypeParameters>9,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="90B2BCBC-A050-4EFA-E9B3-DFBD84B2F372" name="CLIENTE_PK">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 03:11:08 UTC</createdTime>
+<generatorID>024E93CC-E83A-3F42-519D-334E62AAC448</generatorID>
+<ownerDesignName>modelo_script</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B8C327A0-84DC-8F55-373E-4722F9AB9B68"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

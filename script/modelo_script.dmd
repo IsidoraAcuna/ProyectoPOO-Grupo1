@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="modelo_script" id="8B1ECC75-5632-BF2C-67B6-DC23AD7BD243" version="3.5">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:36:12 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>8B1ECC75-5632-BF2C-67B6-DC23AD7BD243</designId>
+</OSDM_Design>

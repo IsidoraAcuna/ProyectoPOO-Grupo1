@@ -1,0 +1,72 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="D6D3D954-95CF-2BF7-35AA-A34A4D79B25C" name="CLIENTE">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:42:04 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="rut" id="08E67D79-EDB4-3D13-9214-885BDD0996B3">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:42:10 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>13</dataTypeSize>
+<ownDataTypeParameters>13,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre_o_razon_social" id="B77A03C9-548D-03CA-F140-A228CAE5796C">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:43:12 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>38</dataTypeSize>
+<ownDataTypeParameters>38,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="telefono" id="FB221E77-5E9F-EDF8-44BA-39EAFA98AF35">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:43:56 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>9</dataTypeSize>
+<ownDataTypeParameters>9,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="024E93CC-E83A-3F42-519D-334E62AAC448" name="CLIENTE PK">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 02:43:10 UTC</createdTime>
+<ownerDesignName>modelo_script</ownerDesignName>
+<engineerTo>
+<item key="B0AB022A-6E47-C423-7DA4-5EC41E33D984" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>08E67D79-EDB4-3D13-9214-885BDD0996B3</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

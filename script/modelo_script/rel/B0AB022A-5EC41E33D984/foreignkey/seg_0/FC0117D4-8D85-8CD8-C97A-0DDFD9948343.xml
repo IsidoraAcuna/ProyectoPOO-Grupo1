@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="FC0117D4-8D85-8CD8-C97A-0DDFD9948343" containerWithKeyObject="B5EF3F6A-E555-347B-2924-7C254672B4A4" localFKIndex="FEE54FDE-1226-87E8-DDCA-D78F626D8C10" name="EVENTO_CLIENTE_FK">
+<createdBy>isido</createdBy>
+<createdTime>2026-12-10 03:11:08 UTC</createdTime>
+<generatorID>ABC7B1D2-B0E6-B7FF-423F-6511DF9812A8</generatorID>
+<ownerDesignName>modelo_script</ownerDesignName>
+<referredTableLongName>CLIENTE</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>D59181EC-C5CE-41D3-B9C6-F7FB24892D01</referredTableID>
+<keyObject>90B2BCBC-A050-4EFA-E9B3-DFBD84B2F372</keyObject>
+<referredKeyID>90B2BCBC-A050-4EFA-E9B3-DFBD84B2F372</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>rut</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>
