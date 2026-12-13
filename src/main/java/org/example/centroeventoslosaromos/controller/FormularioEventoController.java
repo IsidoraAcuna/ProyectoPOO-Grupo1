@@ -19,12 +19,8 @@ public class FormularioEventoController {
 
     @FXML
     private void initialize() {
-        // El texto de ejemplo pasa a ser texto de ayuda
-        for (TextField t : new TextField[]{txtRut, txtNombreCliente, txtTelefono,
-                txtInvitados, txtCoffeeBreaks, txtHorasMusica, txtPisosTorta}) {
-            t.setPromptText(t.getText());
-            t.clear();
-        }
+        txtIdEvento.setEditable(false); // el codigo se genera solo
+        txtIdEvento.setPromptText("Se genera automáticamente");
         cmbTipoEvento.getItems().addAll("corporativo", "cumpleaños", "matrimonio");
         cmbHorario.getItems().addAll("almuerzo", "cena");
         cmbEstado.getItems().addAll("cotizado", "reservado", "pagado", "realizado");
@@ -133,8 +129,10 @@ public class FormularioEventoController {
                 ejecutar(con, "INSERT INTO EVENTO (" + columnas + ", codigo) VALUES ("
                         + "?, ".repeat(datos.length) + "'" + codigo + "')", datos);
             } else {
+                Object[] conCodigo = java.util.Arrays.copyOf(datos, datos.length + 1);
+                conCodigo[datos.length] = txtIdEvento.getText();
                 ejecutar(con, "UPDATE EVENTO SET " + columnas.replace(",", " = ?,")
-                        + " = ? WHERE codigo = " + txtIdEvento.getText(), datos);
+                        + " = ? WHERE codigo = ?", conCodigo);
             }
             volver();
         } catch (Exception e) {
