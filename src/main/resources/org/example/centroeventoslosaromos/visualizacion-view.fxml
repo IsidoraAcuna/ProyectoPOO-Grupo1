@@ -10,7 +10,7 @@
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.VistaVisualizacionController">
-      <TableView fx:id="tblEventos" fixedCellSize="1.0" layoutX="250.0" layoutY="14.0" prefHeight="436.0" prefWidth="536.0" AnchorPane.bottomAnchor="49.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+      <TableView fx:id="tblEventos" layoutX="250.0" layoutY="14.0" prefHeight="436.0" prefWidth="536.0" AnchorPane.bottomAnchor="49.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
         <columns>
           <TableColumn fx:id="colCodigo" prefWidth="74.0" text="Codigo" />
           <TableColumn fx:id="colTipo" prefWidth="93.0" text="Tipo de evento" />
