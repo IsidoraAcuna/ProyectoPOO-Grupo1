@@ -37,7 +37,7 @@ public class VistaVisualizacionController {
     }
 
     private void cargarEventos() {
-        String sql = "SELECT e.id, e.codigo, e.tipo_evento, e.rut_cliente, e.fecha, e.estado"
+        String sql = "SELECT e.id, e.codigo, e.tipo_evento, e.rut_cliente, e.fecha, e.estado "
                 + "FROM EVENTO e JOIN CLIENTE c ON c.rut = e.rut_cliente "
                 + "WHERE CONCAT_WS(' ', e.id, e.codigo, e.rut_cliente, c.nombre_o_razon_social) LIKE ?";
         String[] tipos = {"Corporativo", "Cumpleaños", "Matrimonio"};
@@ -47,7 +47,8 @@ public class VistaVisualizacionController {
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 tblEventos.getItems().add(new String[]{rs.getString(1), rs.getString(2),
-                        tipos[rs.getInt(3) - 1], rs.getString(4), rs.getString(5), rs.getString(6)});
+                        tipos[rs.getInt(3) - 1], rs.getString(4), rs.getString(5), rs.getString(6),
+                        "—"}); // Valor calculado: pendiente
             }
         } catch (SQLException e) {
             lblMensaje.setText("Error: " + e.getMessage());
@@ -63,17 +64,17 @@ public class VistaVisualizacionController {
     private void editarEvento() {
         String[] fila = tblEventos.getSelectionModel().getSelectedItem();
         if (fila == null) lblMensaje.setText("Selecciona un evento.");
-        else abrirFormulario(fila[0]);
+        else abrirFormulario(fila[1]); // fila[1] es el codigo
     }
 
-    private void abrirFormulario(String id) {
+    private void abrirFormulario(String codigo) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(
                     "/org/example/centroeventoslosaromos/formulario-view.fxml"));
             Parent root = loader.load();
-            if (id != null) {
+            if (codigo != null) {
                 FormularioEventoController formulario = loader.getController();
-                formulario.cargarEvento(id);
+                formulario.cargarEvento(codigo);
             }
             ((Stage) tblEventos.getScene().getWindow()).setScene(new Scene(root));
         } catch (Exception e) {
