@@ -14,6 +14,8 @@ import java.time.LocalDate;
 public class VistaVisualizacionController {
     @FXML private TableView<String[]> tblEventos;
     @FXML private TableColumn<String[], String> colCodigo, colTipo, colCliente, colFecha, colEstado;
+    @FXML private TableColumn<String[],Double> colCosto;
+    @FXML private Button btnAgregar,btnEditar,btnEliminar,btnSi,btnNo;
     @FXML private TextField txtBuscador;
     @FXML private Label lblMensaje;
     @FXML private Pane paneConfirmacion;
