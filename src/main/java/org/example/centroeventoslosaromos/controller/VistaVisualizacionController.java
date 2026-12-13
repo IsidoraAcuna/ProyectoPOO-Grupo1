@@ -10,7 +10,7 @@ import java.sql.*;
 
 public class VistaVisualizacionController {
     @FXML private TableView<String[]> tblEventos;
-    @FXML private TableColumn<String[], String> colId, colTipo, colCliente, colFecha, colEstado;
+    @FXML private TableColumn<String[], String> colId, colTipo, colCliente, colFecha, colEstado, colCosto;
     @FXML private TextField txtBuscador;
     @FXML private Label lblMensaje, paneConfirmacion;
 
@@ -21,6 +21,7 @@ public class VistaVisualizacionController {
         columna(colCliente, 3);
         columna(colFecha, 4);
         columna(colEstado, 5);
+        columna(colCosto, 6);
         txtBuscador.clear();
         txtBuscador.textProperty().addListener((o, antes, ahora) -> cargarEventos());
         lblMensaje.setText("");
@@ -33,9 +34,9 @@ public class VistaVisualizacionController {
     }
 
     private void cargarEventos() {
-        String sql = "SELECT e.id, e.codigo, e.tipo_evento, e.rut, e.fecha, e.estado "
-                + "FROM EVENTO e JOIN CLIENTE c ON c.rut = e.rut "
-                + "WHERE CONCAT_WS(' ', e.id, e.codigo, e.rut, c.nombre_o_razon_social) LIKE ?";
+        String sql = "SELECT e.id, e.codigo, e.tipo_evento, e.rut_cliente, e.fecha, e.estado "
+                + "FROM EVENTO e JOIN CLIENTE c ON c.rut = e.rut_cliente "
+                + "WHERE CONCAT_WS(' ', e.id, e.codigo, c.rut, c.nombre_o_razon_social) LIKE ?";
         String[] tipos = {"Corporativo", "Cumpleaños", "Matrimonio"};
         tblEventos.getItems().clear();
         try (Connection con = ConexionBD.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
