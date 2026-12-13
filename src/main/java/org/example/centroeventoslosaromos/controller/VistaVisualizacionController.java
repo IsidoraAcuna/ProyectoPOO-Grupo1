@@ -9,13 +9,9 @@ import javafx.stage.Stage;
 import org.example.centroeventoslosaromos.database.ConexionBD;
 import java.sql.*;
 
-import java.time.LocalDate;
-
 public class VistaVisualizacionController {
     @FXML private TableView<String[]> tblEventos;
     @FXML private TableColumn<String[], String> colCodigo, colTipo, colCliente, colFecha, colEstado;
-    @FXML private TableColumn<String[],Double> colCosto;
-    @FXML private Button btnAgregar,btnEditar,btnEliminar,btnSi,btnNo;
     @FXML private TextField txtBuscador;
     @FXML private Label lblMensaje;
     @FXML private Pane paneConfirmacion;
@@ -30,7 +26,7 @@ public class VistaVisualizacionController {
         txtBuscador.clear();
         txtBuscador.textProperty().addListener((o, antes, ahora) -> cargarEventos());
         lblMensaje.setText("");
-        paneConfirmacion.getParent().setVisible(false);
+        paneConfirmacion.setVisible(false);
         cargarEventos();
     }
 
@@ -39,9 +35,9 @@ public class VistaVisualizacionController {
     }
 
     private void cargarEventos() {
-        String sql = "SELECT e.id, e.codigo, e.tipo_evento, e.rut, e.fecha, e.estado "
-                + "FROM EVENTO e JOIN CLIENTE c ON c.rut = e.rut "
-                + "WHERE CONCAT_WS(' ', e.id, e.codigo, e.rut, c.nombre_o_razon_social) LIKE ?";
+        String sql = "SELECT e.id, e.codigo, e.tipo_evento, e.rut_cliente, e.fecha, e.estado "
+                + "FROM EVENTO e JOIN CLIENTE c ON c.rut = e.rut_cliente "
+                + "WHERE CONCAT_WS(' ', e.id, e.codigo, e.rut_cliente, c.nombre_o_razon_social) LIKE ?";
         String[] tipos = {"Corporativo", "Cumpleaños", "Matrimonio"};
         tblEventos.getItems().clear();
         try (Connection con = ConexionBD.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -86,7 +82,7 @@ public class VistaVisualizacionController {
     @FXML
     private void pedirConfirmacionDeEliminacion() {
         boolean haySeleccion = tblEventos.getSelectionModel().getSelectedItem() != null;
-        paneConfirmacion.getParent().setVisible(haySeleccion);
+        paneConfirmacion.setVisible(haySeleccion);
         lblMensaje.setText(haySeleccion ? "" : "Selecciona un evento.");
     }
 
@@ -103,11 +99,11 @@ public class VistaVisualizacionController {
         } catch (SQLException e) {
             lblMensaje.setText("Error: " + e.getMessage());
         }
-        paneConfirmacion.getParent().setVisible(false);
+        paneConfirmacion.setVisible(false);
     }
 
     @FXML
     private void abortarEliminacion() {
-        paneConfirmacion.getParent().setVisible(false);
+        paneConfirmacion.setVisible(false);
     }
 }

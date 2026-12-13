@@ -1,7 +1,8 @@
 package org.example.centroeventoslosaromos.controller;
 
+//import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.*;
-import javafx.scene.Scene;
+import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import org.example.centroeventoslosaromos.database.ConexionBD;
@@ -48,7 +49,7 @@ public class FormularioEventoController {
         return cmbTipoEvento.getSelectionModel().getSelectedIndex() + 1;
     }
 
-    private void activarPaneles() {
+    private void activarPaneles () {
         paneCorporativo.setDisable(tipo() != 1);
         paneCumpleanios.setDisable(tipo() != 2);
         paneMatrimonio.setDisable(tipo() != 3);
@@ -56,7 +57,7 @@ public class FormularioEventoController {
 
     private void cargarCliente() {
         try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement("SELECT * FROM CLIENTE WHERE rut = ?")) {
+             PreparedStatement ps = con.prepareStatement("SELECT * FROM CLIENTE WHERE rut = ?;")) {
             ps.setString(1, cmbClienteExistente.getValue());
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
