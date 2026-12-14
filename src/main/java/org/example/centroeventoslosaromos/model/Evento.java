@@ -13,11 +13,12 @@ public abstract class Evento {
     public Evento() {}
 
     public Evento(String codigo,LocalDate fecha, int cantidadInvitados, String horario, String estado,String rutCliente) {
+        this.codigo = codigo;
         this.fecha = fecha;
         this.cantidadInvitados = cantidadInvitados;
         this.horario = horario;
         this.estado = estado;
-        this.rutCliente=rutCliente;
+        this.rutCliente = rutCliente;
     }
 
     public int getId() {
