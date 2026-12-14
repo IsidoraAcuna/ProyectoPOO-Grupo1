@@ -9,13 +9,13 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.VistaVisualizacionController">
-      <TableView fx:id="tblEventos" layoutX="250.0" layoutY="14.0" prefHeight="436.0" prefWidth="536.0" AnchorPane.bottomAnchor="49.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+<AnchorPane prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: #FCFFED" styleClass="anchorpane" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.centroeventoslosaromos.controller.VistaVisualizacionController">
+      <TableView fx:id="tblEventos" layoutX="250.0" layoutY="14.0" prefHeight="436.0" prefWidth="536.0" style="-fx-background-color: #FAFFDB;" AnchorPane.bottomAnchor="49.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
         <columns>
           <TableColumn fx:id="colCodigo" prefWidth="74.0" text="Codigo" />
           <TableColumn fx:id="colTipo" prefWidth="93.0" text="Tipo de evento" />
             <TableColumn fx:id="colCliente" prefWidth="105.0" text="Rut Cliente" />
-            <TableColumn fx:id="colFecha" prefWidth="72.0" text="Fecha" />
+            <TableColumn fx:id="colFecha" prefWidth="72.0" styleClass="tablecolumn" text="Fecha" />
             <TableColumn fx:id="colEstado" minWidth="0.0" prefWidth="94.0" text="Estado" />
          <TableColumn fx:id="colCosto" prefWidth="127.0" text="Valor calculado" />
         </columns>
