@@ -1,0 +1,78 @@
+.button {
+	-fx-background-color: #8D419C;
+	-fx-text-fill: #FCFFED;
+}
+
+/* Targets all Labels */
+.label {
+	-fx-text-fill: #1F0F04;
+}
+.anchor-pane{
+	-fx-background-color: #FCFFED;
+
+}
+.scroll-pane{
+	-fx-background-color: #FCFFED;
+}
+.text-field{
+	-fx-background-color:#FAFFDB;
+	-fx-border-color:#8D419C;
+	-fx-text-fill:#1F0F04;
+}
+.table-view .column-header .label{
+	-fx-background-color:#402411;
+	-fx-text-fill:#DEABDD;
+	-fx-border-color:#1F0F04;
+}
+.table-view{
+	-fx-background-color:#FAFFDB;
+	-fx-border-color:#1F0F04;
+}
+.table-view .filler{
+	-fx-border-color: #1F0F04;
+}
+.check-box{
+	-fx-text-fill:#1F0F04;
+}
+.check-box .box{
+	-fx-background-color:#FAFFDB;
+	-fx-border-color:#DEABDD;
+}
+.check-box:selected .mark{
+	-fx-background-color:#8D419C;
+}
+.combo-box{
+	-fx-background-color:#DEABDD;
+	-fx-border-color:#8D419C;
+}
+.combo-box .list-cell{
+	-fx-text-fill:#1F0F04;
+	-fx-prompt-text-fill:#1F0F04;
+}
+.combo-box .text-field{
+	-fx-text-fill:#FAFFDB;
+	-fx-prompt-text-fill:#FAFFDB;
+}
+.combo-box .arrow{
+	-fx-background-color:#8D419C;
+}
+.date-picker .arrow-button{
+	-fx-background-color:#DEABDD;
+}
+.date-picker .arrow-button .arrow{
+	-fx-background-color:#8D419C;
+}
+.titled-pane{
+	-fx-background-color:#FCFFED;
+	-fx-border-color:#FAFFDB;
+}
+.my-vbox{
+	-fx-border-color:#FAFFDB;
+}
+.titled-pane > .title{
+	-fx-background-color:#DEABDD;
+	-fx-border-color:#DEABDD;
+}
+.grid-pane{
+	-fx-background-color: transparent;
+}
