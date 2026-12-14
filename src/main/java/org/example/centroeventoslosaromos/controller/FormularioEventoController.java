@@ -83,6 +83,7 @@ public class FormularioEventoController {
             cmbEquipoAudiovisual.setValue(rs.getString("equipo_audiovisual"));
             txtCoffeeBreaks.setText(rs.getString("coffe_breaks"));
             cmbTematica.setValue(rs.getString("tematica"));
+
             txtHorasMusica.setText(rs.getString("horas_musica"));
             txtPisosTorta.setText(rs.getString("pisos_torta"));
             chkCeremonia.setSelected(rs.getBoolean("ceremonia_en_lugar"));

@@ -18,8 +18,7 @@ import java.util.Map;
 
 public class VistaVisualizacionController {
     @FXML private TableView<String[]> tblEventos;
-    @FXML private TableColumn<String[], String> colCodigo, colTipo, colCliente, colFecha, colEstado;
-    @FXML private TableColumn<String[],String> colCosto;
+    @FXML private TableColumn<String[], String> colCodigo, colTipo, colCliente, colFecha, colEstado,colCosto;
     @FXML private TextField txtBuscador;
     @FXML private Label lblMensaje;
     @FXML private Pane paneConfirmacion;
@@ -47,7 +46,7 @@ public class VistaVisualizacionController {
         String sql = "SELECT e.id, e.codigo, e.tipo_evento, e.rut_cliente, e.fecha, e.estado "
                 + "FROM EVENTO e JOIN CLIENTE c ON c.rut = e.rut_cliente "
                 + "WHERE CONCAT_WS(' ', e.id, e.codigo, e.rut_cliente, c.nombre_o_razon_social) LIKE ?";
-        String[] tipos = {"Corporativo", "Cumpleaños", "Matrimonio"};
+        String[] tipos ={"Corporativo", "Cumpleaños", "Matrimonio"};
         tblEventos.getItems().clear();
         Map<Integer, String> costos = calcularCostos();
         try (Connection con = ConexionBD.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
