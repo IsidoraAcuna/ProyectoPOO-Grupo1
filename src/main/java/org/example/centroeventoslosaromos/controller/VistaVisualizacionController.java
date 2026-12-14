@@ -6,11 +6,15 @@ import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import org.example.centroeventoslosaromos.dao.EventoImpl;
+import org.example.centroeventoslosaromos.dao.PersistenciaException;
 import org.example.centroeventoslosaromos.database.ConexionBD;
 import org.example.centroeventoslosaromos.model.Evento;
-
 import java.sql.*;
-import java.time.LocalDate;
+import java.text.NumberFormat;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 
 public class VistaVisualizacionController {
     @FXML private TableView<String[]> tblEventos;
@@ -44,17 +48,32 @@ public class VistaVisualizacionController {
                 + "WHERE CONCAT_WS(' ', e.id, e.codigo, e.rut_cliente, c.nombre_o_razon_social) LIKE ?";
         String[] tipos ={"Corporativo", "Cumpleaños", "Matrimonio"};
         tblEventos.getItems().clear();
+        Map<Integer, String> costos = calcularCostos();
         try (Connection con = ConexionBD.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, "%" + txtBuscador.getText().trim() + "%");
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 tblEventos.getItems().add(new String[]{rs.getString(1), rs.getString(2),
                         tipos[rs.getInt(3) - 1], rs.getString(4), rs.getString(5), rs.getString(6),
-                        "—"}); // Valor calculado: pendiente
+                        costos.getOrDefault(rs.getInt(1), "—")});
             }
         } catch (SQLException e) {
             lblMensaje.setText("Error: " + e.getMessage());
         }
+    }
+
+    // Cada subclase de Evento calcula su propio costo (polimorfismo)
+    private Map<Integer, String> calcularCostos() {
+        Map<Integer, String> costos = new HashMap<>();
+        NumberFormat pesos = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("es-CL"));
+        try {
+            for (Evento evento : new EventoImpl().obtenerTodos()) {
+                costos.put(evento.getId(), pesos.format(evento.calcularCostoTotal()));
+            }
+        } catch (PersistenciaException e) {
+            lblMensaje.setText("Error: " + e.getMessage());
+        }
+        return costos;
     }
 
     @FXML
